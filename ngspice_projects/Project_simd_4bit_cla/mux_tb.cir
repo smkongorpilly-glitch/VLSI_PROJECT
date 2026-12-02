@@ -1,0 +1,46 @@
+.title 2:1 MUX Functional and Power Analysis
+
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param width_N={10*LAMBDA}
+.param width_P={20*LAMBDA}
+.param L={2*LAMBDA}
+
+.include "TSMC_180nm.txt"
+.include "mux2x1.sp"
+
+.global gnd vdd
+
+VDD vdd 0 {SUPPLY}
+
+VA A 0 PULSE(0 1.8 1n 100p 100p 40n 80n)
+
+VB B 0 PULSE(0 1.8 2n 100p 100p 20n 40n)
+
+VS S 0 PULSE(0 1.8 4n 100p 100p 80n 160n)
+
+X1 A B S Y vdd 0 MUX2X1
+
+CL Y 0 10f
+
+.control
+
+tran 20p 160n
+
+let pwr = -v(vdd)*i(VDD)
+
+meas tran PAVG AVG pwr FROM=5n TO=155n
+
+meas tran PMAX MAX pwr FROM=5n TO=155n
+
+meas tran ETOTAL INTEG pwr FROM=5n TO=155n
+
+print PAVG
+print PMAX
+print ETOTAL
+
+plot v(A) v(B) v(S) v(Y)
+plot pwr
+
+.endc
+.end

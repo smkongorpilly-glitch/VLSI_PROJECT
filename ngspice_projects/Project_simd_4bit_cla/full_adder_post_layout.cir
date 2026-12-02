@@ -1,0 +1,160 @@
+.title full_adder_post_layout
+* Post-layout NGSPICE netlist extracted from Magic: project_full_adder.spice
+* Topology: Full Adder built from HA0 + HA1 + OR0
+*
+* NOTE ON EXTRACTED LAYOUT ROUTING FIXES:
+*   In the raw Magic extraction (project_full_adder.spice):
+*     1) HA0 carry output (M1016/M1017 drain) was accidentally merged with
+*        project_or_0/project_nor_0/gnd instead of project_or_0/project_nor_0/a.
+*     2) HA1 carry output (M1034/M1035 drain) was left disconnected from
+*        project_or_0/project_nor_0/b.
+*   Here, HA0 carry is routed to OR input a (c1), HA1 carry is routed to OR
+*   input b (c2), and all subcell vdd/gnd/well nets are tied to global vdd/gnd.
+*   All 42 Magic-extracted MOSFETs (W, L, AD, PD, AS, PS) and all 4 extracted
+*   capacitors (C0..C3) are preserved verbatim.
+
+.include TSMC_180nm.txt
+
+.option scale=0.09u
+
+.param SUPPLY=1.8
+
+.global gnd vdd
+
+VDD vdd gnd {SUPPLY}
+
+VA A gnd PULSE(0 1.8 0 100p 100p 40n 80n)
+VB B gnd PULSE(0 1.8 0 100p 100p 20n 40n)
+VC Cin gnd PULSE(0 1.8 0 100p 100p 10n 20n)
+
+* --- HA0: p_mid = A ^ B, c1 = A & B (project_half_adder_0) ---
+M1000 gnd ha0_bb ha0_n1 gnd CMOSN W=10 L=2
++ AD=160 PD=92 AS=80 PS=36
+M1001 ha0_p1 ha0_ab p_mid vdd CMOSP W=20 L=2
++ AD=160 PD=56 AS=200 PS=60
+M1002 vdd B ha0_p1 vdd CMOSP W=20 L=2
++ AD=320 PD=140 AS=0 PS=0
+M1003 ha0_n1 ha0_ab p_mid gnd CMOSN W=10 L=2
++ AD=0 PD=0 AS=100 PS=40
+M1004 p_mid ha0_bb ha0_p2 vdd CMOSP W=20 L=2
++ AD=0 PD=0 AS=120 PS=52
+M1005 ha0_bb B vdd vdd CMOSP W=8 L=2
++ AD=48 PD=28 AS=0 PS=0
+M1006 ha0_p2 A vdd vdd CMOSP W=20 L=2
++ AD=0 PD=0 AS=0 PS=0
+M1007 ha0_bb B gnd gnd CMOSN W=4 L=2
++ AD=24 PD=20 AS=0 PS=0
+M1008 vdd A ha0_ab vdd CMOSP W=8 L=2
++ AD=0 PD=0 AS=48 PS=28
+M1009 p_mid B ha0_n2 gnd CMOSN W=10 L=2
++ AD=0 PD=0 AS=60 PS=32
+M1010 ha0_n2 A gnd gnd CMOSN W=10 L=2
++ AD=0 PD=0 AS=0 PS=0
+M1011 gnd A ha0_ab gnd CMOSN W=4 L=2
++ AD=0 PD=0 AS=24 PS=20
+
+M1012 ha0_nand B ha0_nand_n gnd CMOSN W=8 L=2
++ AD=64 PD=32 AS=120 PS=46
+M1013 vdd B ha0_nand vdd CMOSP W=8 L=2
++ AD=168 PD=90 AS=120 PS=46
+M1014 ha0_nand_n A gnd gnd CMOSN W=8 L=2
++ AD=0 PD=0 AS=84 PS=50
+M1015 ha0_nand A vdd vdd CMOSP W=8 L=2
++ AD=0 PD=0 AS=0 PS=0
+M1016 c1 ha0_nand gnd gnd CMOSN W=4 L=2
++ AD=168 PD=116 AS=0 PS=0
+M1017 c1 ha0_nand vdd vdd CMOSP W=8 L=2
++ AD=40 PD=26 AS=0 PS=0
+
+* --- HA1: SUM = p_mid ^ Cin, c2 = p_mid & Cin (project_half_adder_1) ---
+M1018 gnd ha1_bb ha1_n1 gnd CMOSN W=10 L=2
++ AD=160 PD=92 AS=80 PS=36
+M1019 ha1_p1 ha1_ab SUM vdd CMOSP W=20 L=2
++ AD=160 PD=56 AS=200 PS=60
+M1020 vdd Cin ha1_p1 vdd CMOSP W=20 L=2
++ AD=320 PD=140 AS=0 PS=0
+M1021 ha1_n1 ha1_ab SUM gnd CMOSN W=10 L=2
++ AD=0 PD=0 AS=100 PS=40
+M1022 SUM ha1_bb ha1_p2 vdd CMOSP W=20 L=2
++ AD=0 PD=0 AS=120 PS=52
+M1023 ha1_bb Cin vdd vdd CMOSP W=8 L=2
++ AD=48 PD=28 AS=0 PS=0
+M1024 ha1_p2 p_mid vdd vdd CMOSP W=20 L=2
++ AD=0 PD=0 AS=0 PS=0
+M1025 ha1_bb Cin gnd gnd CMOSN W=4 L=2
++ AD=24 PD=20 AS=0 PS=0
+M1026 vdd p_mid ha1_ab vdd CMOSP W=8 L=2
++ AD=0 PD=0 AS=48 PS=28
+M1027 SUM Cin ha1_n2 gnd CMOSN W=10 L=2
++ AD=0 PD=0 AS=60 PS=32
+M1028 ha1_n2 p_mid gnd gnd CMOSN W=10 L=2
++ AD=0 PD=0 AS=0 PS=0
+M1029 gnd p_mid ha1_ab gnd CMOSN W=4 L=2
++ AD=0 PD=0 AS=24 PS=20
+
+M1030 ha1_nand Cin ha1_nand_n gnd CMOSN W=8 L=2
++ AD=64 PD=32 AS=120 PS=46
+M1031 vdd Cin ha1_nand vdd CMOSP W=8 L=2
++ AD=168 PD=90 AS=120 PS=46
+M1032 ha1_nand_n p_mid gnd gnd CMOSN W=8 L=2
++ AD=0 PD=0 AS=84 PS=50
+M1033 ha1_nand p_mid vdd vdd CMOSP W=8 L=2
++ AD=0 PD=0 AS=0 PS=0
+M1034 c2 ha1_nand gnd gnd CMOSN W=4 L=2
++ AD=20 PD=18 AS=0 PS=0
+M1035 c2 ha1_nand vdd vdd CMOSP W=8 L=2
++ AD=40 PD=26 AS=0 PS=0
+
+* --- OR0: COUT = c1 | c2 (project_or_0) ---
+M1036 nor_out c1 gnd gnd CMOSN W=4 L=2
++ AD=80 PD=48 AS=0 PS=0
+M1037 nor_out c2 p_nor vdd CMOSP W=16 L=2
++ AD=176 PD=54 AS=320 PS=72
+M1038 p_nor c1 vdd vdd CMOSP W=16 L=2
++ AD=0 PD=0 AS=224 PS=82
+M1039 gnd c2 nor_out gnd CMOSN W=4 L=2
++ AD=0 PD=0 AS=0 PS=0
+M1040 COUT nor_out vdd vdd CMOSP W=8 L=2
++ AD=56 PD=30 AS=0 PS=0
+M1041 COUT nor_out gnd gnd CMOSN W=4 L=2
++ AD=28 PD=22 AS=0 PS=0
+
+* Extracted parasitic capacitances from project_full_adder.spice
+C0 vdd gnd 2.17f
+C1 Cin gnd 2.92f
+C2 p_mid gnd 2.44f
+C3 B gnd 2.50f
+
+CSUM SUM gnd 10f
+CCOUT COUT gnd 10f
+
+.control
+set hcopypscolor = 1
+set color0=white
+set color1=black
+
+tran 10p 80n
+
+plot v(A) v(B) v(Cin) v(SUM) v(COUT)
+plot v(SUM)
+plot v(COUT)
+
+let pwr = -v(vdd)*i(VDD)
+plot pwr
+
+meas tran SUM_VOH MAX v(SUM) FROM=1n TO=80n
+meas tran SUM_VOL MIN v(SUM) FROM=1n TO=80n
+meas tran COUT_VOH MAX v(COUT) FROM=1n TO=80n
+meas tran COUT_VOL MIN v(COUT) FROM=1n TO=80n
+
+meas tran tPHL_SUM TRIG v(Cin) VAL=0.9 FALL=1 TARG v(SUM) VAL=0.9 FALL=1
+meas tran tPLH_SUM TRIG v(Cin) VAL=0.9 RISE=2 TARG v(SUM) VAL=0.9 RISE=2
+meas tran tPHL_COUT TRIG v(Cin) VAL=0.9 FALL=2 TARG v(COUT) VAL=0.9 FALL=1
+meas tran tPLH_COUT TRIG v(Cin) VAL=0.9 RISE=3 TARG v(COUT) VAL=0.9 RISE=2
+
+meas tran PAVG AVG pwr FROM=1n TO=80n
+meas tran PMAX MAX pwr FROM=1n TO=80n
+meas tran ETOTAL INTEG pwr FROM=1n TO=80n
+
+.endc
+.end

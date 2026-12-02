@@ -1,0 +1,38 @@
+.title dff_char
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param width_N={10*LAMBDA}
+.param width_P={20*LAMBDA}
+.param L={2*LAMBDA}
+
+.include "TSMC_180nm.txt"
+.include "inv.sp"
+.include "dff.sp"
+
+.global gnd vdd
+
+VDD vdd 0 {SUPPLY}
+
+VCLK CLK 0 PULSE(0 1.8 5n 100p 100p 5n 10n)
+
+VD D 0 PWL(0 0 11n 0 11.1n 1.8 21n 1.8 21.1n 0 31n 0 31.1n 1.8 40n 1.8)
+
+XDFF D CLK Q QB vdd 0 DFF
+XLOAD_Q  Q  Q_buf  vdd 0 INV
+XLOAD_QB QB QB_buf vdd 0 INV
+
+.control
+set curplottitle=DFF-Functionality-and-ClkToQ
+tran 5p 40n
+
+meas tran tcq_LH  TRIG v(CLK) VAL=0.9 RISE=2 TARG v(Q)  VAL=0.9 TD=14n RISE=1
+meas tran tcq_HL  TRIG v(CLK) VAL=0.9 RISE=3 TARG v(Q)  VAL=0.9 TD=24n FALL=1
+meas tran tcqb_HL TRIG v(CLK) VAL=0.9 RISE=2 TARG v(QB) VAL=0.9 TD=14n FALL=1
+meas tran tcqb_LH TRIG v(CLK) VAL=0.9 RISE=3 TARG v(QB) VAL=0.9 TD=24n RISE=1
+
+let pwr = -v(vdd)*i(VDD)
+meas tran PAVG AVG pwr FROM=10n TO=40n
+
+plot v(CLK)+4 v(D)+2 v(Q) v(QB)-2
+.endc
+.end

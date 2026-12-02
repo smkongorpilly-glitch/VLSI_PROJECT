@@ -1,0 +1,57 @@
+.title cla4_critical_path
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param width_N={10*LAMBDA}
+.param width_P={20*LAMBDA}
+.param L={2*LAMBDA}
+
+.include "TSMC_180nm.txt"
+.include "inv.sp"
+.include "xor.sp"
+.include "and.sp"
+.include "or.sp"
+.include "cla_4bit.sp"
+
+.global gnd vdd
+
+VDD vdd 0 {SUPPLY}
+
+VA0 A0 0 DC 1.8
+VA1 A1 0 DC 1.8
+VA2 A2 0 DC 1.8
+VA3 A3 0 DC 1.8
+
+VB0 B0 0 DC 0
+VB1 B1 0 DC 0
+VB2 B2 0 DC 0
+VB3 B3 0 DC 0
+
+VCin Cin 0 PULSE(0 1.8 5n 100p 100p 10n 20n)
+
+XCLA A0 A1 A2 A3 B0 B1 B2 B3 Cin S0 S1 S2 S3 Cout vdd 0 CLA4
+
+XLS0 S0 S0_ld vdd 0 INV
+XLS1 S1 S1_ld vdd 0 INV
+XLS2 S2 S2_ld vdd 0 INV
+XLS3 S3 S3_ld vdd 0 INV
+XLC4 Cout Cout_ld vdd 0 INV
+
+.control
+set curplottitle=CLA4-Critical-Path-Delay
+tran 2p 25n
+
+meas tran tphl_S0   TRIG v(Cin) VAL=0.9 RISE=1 TARG v(S0)   VAL=0.9 FALL=1
+meas tran tphl_S1   TRIG v(Cin) VAL=0.9 RISE=1 TARG v(S1)   VAL=0.9 FALL=1
+meas tran tphl_S2   TRIG v(Cin) VAL=0.9 RISE=1 TARG v(S2)   VAL=0.9 FALL=1
+meas tran tphl_S3   TRIG v(Cin) VAL=0.9 RISE=1 TARG v(S3)   VAL=0.9 FALL=1
+meas tran tplh_Cout TRIG v(Cin) VAL=0.9 RISE=1 TARG v(Cout) VAL=0.9 RISE=1
+
+meas tran tplh_S0   TRIG v(Cin) VAL=0.9 FALL=1 TARG v(S0)   VAL=0.9 RISE=1
+meas tran tplh_S1   TRIG v(Cin) VAL=0.9 FALL=1 TARG v(S1)   VAL=0.9 RISE=1
+meas tran tplh_S2   TRIG v(Cin) VAL=0.9 FALL=1 TARG v(S2)   VAL=0.9 RISE=1
+meas tran tplh_S3   TRIG v(Cin) VAL=0.9 FALL=1 TARG v(S3)   VAL=0.9 RISE=1
+meas tran tphl_Cout TRIG v(Cin) VAL=0.9 FALL=1 TARG v(Cout) VAL=0.9 FALL=1
+
+plot v(Cin)+10 v(S0)+8 v(S1)+6 v(S2)+4 v(S3)+2 v(Cout)
+.endc
+.end

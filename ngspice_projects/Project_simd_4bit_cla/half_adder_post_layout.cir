@@ -1,0 +1,108 @@
+.title half_adder_post_layout
+* Post-layout NGSPICE netlist extracted from Magic: project_half_adder.spice
+* Node mapping:
+*   xor_gate_0/A -> A, xor_gate_0/B -> B
+*   xor_gate_0/Y -> SUM, project_and_0/inverter_0/out -> CARRY
+*   All subcell vdd/wells tied to vdd; all subcell gnd/Gnd tied to gnd.
+
+.include TSMC_180nm.txt
+
+.option scale=0.09u
+
+.param SUPPLY=1.8
+
+.global gnd vdd
+
+VDD vdd gnd {SUPPLY}
+
+VA A gnd PULSE(0 1.8 0 100p 100p 20n 40n)
+VB B gnd PULSE(0 1.8 10n 100p 100p 40n 80n)
+
+* --- XOR2 for SUM = A ^ B (xor_gate_0) ---
+M1000 gnd bb n1 gnd CMOSN W=10 L=2
++ AD=160 PD=92 AS=80 PS=36
+
+M1001 p1 ab SUM vdd CMOSP W=20 L=2
++ AD=160 PD=56 AS=200 PS=60
+
+M1002 vdd B p1 vdd CMOSP W=20 L=2
++ AD=320 PD=140 AS=0 PS=0
+
+M1003 n1 ab SUM gnd CMOSN W=10 L=2
++ AD=0 PD=0 AS=100 PS=40
+
+M1004 SUM bb p2 vdd CMOSP W=20 L=2
++ AD=0 PD=0 AS=120 PS=52
+
+M1005 bb B vdd vdd CMOSP W=8 L=2
++ AD=48 PD=28 AS=0 PS=0
+
+M1006 p2 A vdd vdd CMOSP W=20 L=2
++ AD=0 PD=0 AS=0 PS=0
+
+M1007 bb B gnd gnd CMOSN W=4 L=2
++ AD=24 PD=20 AS=0 PS=0
+
+M1008 vdd A ab vdd CMOSP W=8 L=2
++ AD=0 PD=0 AS=48 PS=28
+
+M1009 SUM B n2 gnd CMOSN W=10 L=2
++ AD=0 PD=0 AS=60 PS=32
+
+M1010 n2 A gnd gnd CMOSN W=10 L=2
++ AD=0 PD=0 AS=0 PS=0
+
+M1011 gnd A ab gnd CMOSN W=4 L=2
++ AD=0 PD=0 AS=24 PS=20
+
+* --- AND2 for CARRY = A & B (project_and_0) ---
+M1012 nand_out B n_and gnd CMOSN W=8 L=2
++ AD=64 PD=32 AS=120 PS=46
+
+M1013 vdd B nand_out vdd CMOSP W=8 L=2
++ AD=168 PD=90 AS=120 PS=46
+
+M1014 n_and A gnd gnd CMOSN W=8 L=2
++ AD=0 PD=0 AS=84 PS=50
+
+M1015 nand_out A vdd vdd CMOSP W=8 L=2
++ AD=0 PD=0 AS=0 PS=0
+
+M1016 CARRY nand_out gnd gnd CMOSN W=4 L=2
++ AD=20 PD=18 AS=0 PS=0
+
+M1017 CARRY nand_out vdd vdd CMOSP W=8 L=2
++ AD=40 PD=26 AS=0 PS=0
+
+* Extracted parasitic capacitance from project_half_adder.spice
+C0 B gnd 2.50f
+
+CSUM SUM gnd 10f
+CCARRY CARRY gnd 10f
+
+.control
+set hcopypscolor = 1
+set color0=white
+set color1=black
+
+tran 10p 160n
+
+plot v(A) v(B) v(SUM) v(CARRY)
+
+meas tran SUM_VOH AVG v(SUM) FROM=2n TO=8n
+meas tran SUM_VOL AVG v(SUM) FROM=12n TO=18n
+
+meas tran CARRY_VOH AVG v(CARRY) FROM=12n TO=18n
+meas tran CARRY_VOL AVG v(CARRY) FROM=25n TO=35n
+
+meas tran tPHL_SUM TRIG v(B) VAL=0.9 RISE=1 TARG v(SUM) VAL=0.9 FALL=1
+meas tran tPLH_SUM TRIG v(A) VAL=0.9 FALL=1 TARG v(SUM) VAL=0.9 RISE=2
+meas tran tPLH_CARRY TRIG v(B) VAL=0.9 RISE=1 TARG v(CARRY) VAL=0.9 RISE=1
+meas tran tPHL_CARRY TRIG v(A) VAL=0.9 FALL=1 TARG v(CARRY) VAL=0.9 FALL=1
+
+let power = -v(vdd)*i(VDD)
+meas tran PAVG AVG power FROM=0 TO=160n
+meas tran PMAX MAX power FROM=0 TO=160n
+
+.endc
+.end

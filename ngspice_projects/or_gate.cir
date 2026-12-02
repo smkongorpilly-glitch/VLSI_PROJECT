@@ -1,0 +1,80 @@
+
+.include "TSMC_180nm.txt"
+
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param width_N={10*LAMBDA}
+.param width_P={20*LAMBDA}
+.param L={2*LAMBDA}
+
+.global gnd vdd
+
+Vdd vdd 0 {SUPPLY}
+VinA a 0 PULSE(0 1.8 0 100p 100p 20n 40n)
+VinB b 0 PULSE(0 1.8 0 100p 100p 40n 80n)
+
+* NOR gate: Parallel NMOS network
+M1 nor_out a gnd gnd CMOSN W={width_N} L={L}
++ AS={width_N*L} PS={2*(width_N+L)} AD={width_N*L} PD={2*(width_N+L)}
+
+M2 nor_out b gnd gnd CMOSN W={width_N} L={L}
++ AS={width_N*L} PS={2*(width_N+L)} AD={width_N*L} PD={2*(width_N+L)}
+
+* NOR gate: Series PMOS network
+M3 nor_out a n1 vdd CMOSP W={width_P} L={L}
++ AS={width_P*L} PS={2*(width_P+L)} AD={width_P*L} PD={2*(width_P+L)}
+
+M4 n1 b vdd vdd CMOSP W={width_P} L={L}
++ AS={width_P*L} PS={2*(width_P+L)} AD={width_P*L} PD={2*(width_P+L)}
+
+* Output inverter
+M5 y nor_out gnd gnd CMOSN W={width_N} L={L}
++ AS={width_N*L} PS={2*(width_N+L)} AD={width_N*L} PD={2*(width_N+L)}
+
+M6 y nor_out vdd vdd CMOSP W={width_P} L={L}
++ AS={width_P*L} PS={2*(width_P+L)} AD={width_P*L} PD={2*(width_P+L)}
+
+CL y 0 10f
+
+.control
+
+tran 10p 160n
+
+* Instantaneous power
+let pwr = -v(vdd)*i(Vdd)
+
+* Waveforms
+plot v(a) v(b) v(nor_out) v(y)
+plot pwr
+
+* Output voltage levels
+meas tran VOH AVG v(y) FROM=5n TO=15n
+meas tran VOL AVG v(y) FROM=65n TO=75n
+
+* Rise time
+meas tran TR
++ TRIG v(y) VAL=0.18 RISE=2
++ TARG v(y) VAL=1.62 RISE=2
+
+* Fall time
+meas tran TF
++ TRIG v(y) VAL=1.62 FALL=2
++ TARG v(y) VAL=0.18 FALL=2
+
+* Propagation delay: High to Low
+meas tran TPHL
++ TRIG v(a) VAL=0.9 FALL=4
++ TARG v(y) VAL=0.9 FALL=2
+
+* Propagation delay: Low to High
+meas tran TPLH
++ TRIG v(b) VAL=0.9 RISE=2
++ TARG v(y) VAL=0.9 RISE=2
+
+* Power measurements
+meas tran PAVG AVG pwr FROM=1n TO=160n
+meas tran PMAX MAX pwr FROM=1n TO=160n
+meas tran ETOTAL INTEG pwr FROM=1n TO=160n
+
+.endc
+.end

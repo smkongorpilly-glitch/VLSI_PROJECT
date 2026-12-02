@@ -1,0 +1,43 @@
+.title nor_gate
+.include "TSMC_180nm.txt"
+
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param width_N={10*LAMBDA}
+.param width_P={20*LAMBDA}
+.param L={2*LAMBDA}
+
+Vdd vdd 0 {SUPPLY}
+VinA a 0 PULSE(0 1.8 20n 100p 100p 20n 40n)
+VinB b 0 PULSE(0 1.8 40n 100p 100p 40n 80n)
+
+M1 y a 0 0 CMOSN W={width_N} L={L} AD={width_N*L} AS={width_N*L} PD={2*(width_N+L)} PS={2*(width_N+L)}
+M2 y b 0 0 CMOSN W={width_N} L={L} AD={width_N*L} AS={width_N*L} PD={2*(width_N+L)} PS={2*(width_N+L)}
+M3 y a n1 vdd CMOSP W={width_P} L={L} AD={width_P*L} AS={width_P*L} PD={2*(width_P+L)} PS={2*(width_P+L)}
+M4 n1 b vdd vdd CMOSP W={width_P} L={L} AD={width_P*L} AS={width_P*L} PD={2*(width_P+L)} PS={2*(width_P+L)}
+
+CL y 0 10f
+
+.control
+tran 10p 160n
+
+let pwr = -v(vdd)*i(Vdd)
+
+meas tran VOH MAX v(y) FROM=1n TO=160n
+meas tran VOL MIN v(y) FROM=1n TO=160n
+
+meas tran TR TRIG v(y) VAL=0.18 RISE=1 TARG v(y) VAL=1.62 RISE=1
+meas tran TF TRIG v(y) VAL=1.62 FALL=1 TARG v(y) VAL=0.18 FALL=1
+
+meas tran TPHL TRIG v(a) VAL=0.9 RISE=1 TARG v(y) VAL=0.9 FALL=1
+meas tran TPLH TRIG v(b) VAL=0.9 FALL=1 TARG v(y) VAL=0.9 RISE=1
+
+meas tran PAVG AVG pwr FROM=1n TO=160n
+meas tran PMAX MAX pwr FROM=1n TO=160n
+
+plot v(a) v(b) v(y)
+plot pwr
+
+.endc
+
+.end

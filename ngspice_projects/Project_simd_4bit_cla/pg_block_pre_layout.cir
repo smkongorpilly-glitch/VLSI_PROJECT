@@ -1,0 +1,133 @@
+.title pg_block_pre_layout
+* Pre-layout 4-bit Propagate & Generate (PG) Block for 4-bit CLA Adder
+*   P_i = A_i XOR B_i   (i = 0, 1, 2, 3)
+*   G_i = A_i AND B_i   (i = 0, 1, 2, 3)
+* Uses pre-layout TSMC 180nm sizing matching ngspice/xor.sp and ngspice/and.sp:
+*   Wn = 10*LAMBDA, Wp = 20*LAMBDA, L = 2*LAMBDA (LAMBDA = 0.09u)
+
+.include TSMC_180nm.txt
+
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param width_N={10*LAMBDA}
+.param width_P={20*LAMBDA}
+
+.global gnd vdd
+
+* --- Pre-layout XOR2 subcircuit (from ngspice/xor.sp) ---
+.subckt XOR2 A B Y VDD GND
+MA1 ab A VDD VDD CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+MA2 ab A GND GND CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+MB1 bb B VDD VDD CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+MB2 bb B GND GND CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M1 Y A n1 VDD CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M2 n1 bb VDD VDD CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M3 Y ab n2 VDD CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M4 n2 B VDD VDD CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M5 Y A n3 GND CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M6 n3 B GND GND CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M7 Y ab n4 GND CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M8 n4 bb GND GND CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+.ends XOR2
+
+* --- Pre-layout AND2 subcircuit (from ngspice/and.sp) ---
+.subckt AND2 a b y vdd gnd
+M1 nand_out a n1 gnd CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M2 n1 b gnd gnd CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M3 nand_out a vdd vdd CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M4 nand_out b vdd vdd CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M5 y nand_out gnd gnd CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M6 y nand_out vdd vdd CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+.ends AND2
+
+* --- 1-bit PG Cell ---
+.subckt PG_CELL A B P G vdd gnd
+XXOR A B P vdd gnd XOR2
+XAND A B G vdd gnd AND2
+.ends PG_CELL
+
+* --- 4-bit PG Block ---
+.subckt PG_BLOCK_4BIT A0 A1 A2 A3 B0 B1 B2 B3 P0 P1 P2 P3 G0 G1 G2 G3 vdd gnd
+XPG0 A0 B0 P0 G0 vdd gnd PG_CELL
+XPG1 A1 B1 P1 G1 vdd gnd PG_CELL
+XPG2 A2 B2 P2 G2 vdd gnd PG_CELL
+XPG3 A3 B3 P3 G3 vdd gnd PG_CELL
+.ends PG_BLOCK_4BIT
+
+* --- Testbench ---
+VDD vdd gnd {SUPPLY}
+
+VA0 A0 gnd PULSE(0 1.8 0   100p 100p 20n 40n)
+VB0 B0 gnd PULSE(0 1.8 10n 100p 100p 40n 80n)
+
+VA1 A1 gnd PULSE(0 1.8 5n  100p 100p 20n 40n)
+VB1 B1 gnd PULSE(0 1.8 15n 100p 100p 40n 80n)
+
+VA2 A2 gnd PULSE(0 1.8 10n 100p 100p 20n 40n)
+VB2 B2 gnd PULSE(0 1.8 20n 100p 100p 40n 80n)
+
+VA3 A3 gnd PULSE(0 1.8 15n 100p 100p 20n 40n)
+VB3 B3 gnd PULSE(0 1.8 25n 100p 100p 40n 80n)
+
+XPG A0 A1 A2 A3 B0 B1 B2 B3 P0 P1 P2 P3 G0 G1 G2 G3 vdd gnd PG_BLOCK_4BIT
+
+CP0 P0 gnd 10f
+CP1 P1 gnd 10f
+CP2 P2 gnd 10f
+CP3 P3 gnd 10f
+CG0 G0 gnd 10f
+CG1 G1 gnd 10f
+CG2 G2 gnd 10f
+CG3 G3 gnd 10f
+
+.control
+set hcopypscolor = 1
+set color0=white
+set color1=black
+
+tran 10p 160n
+
+plot v(A0)+6 v(B0)+4 v(P0)+2 v(G0)
+plot v(P0)+6 v(P1)+4 v(P2)+2 v(P3)
+plot v(G0)+6 v(G1)+4 v(G2)+2 v(G3)
+
+meas tran P0_VOH MAX v(P0) FROM=1n TO=160n
+meas tran P0_VOL MIN v(P0) FROM=1n TO=160n
+meas tran G0_VOH MAX v(G0) FROM=1n TO=160n
+meas tran G0_VOL MIN v(G0) FROM=1n TO=160n
+
+meas tran tPHL_P0 TRIG v(B0) VAL=0.9 RISE=1 TARG v(P0) VAL=0.9 FALL=1
+meas tran tPLH_P0 TRIG v(A0) VAL=0.9 FALL=1 TARG v(P0) VAL=0.9 RISE=2
+meas tran tPLH_G0 TRIG v(B0) VAL=0.9 RISE=1 TARG v(G0) VAL=0.9 RISE=1
+meas tran tPHL_G0 TRIG v(A0) VAL=0.9 FALL=1 TARG v(G0) VAL=0.9 FALL=1
+
+meas tran TR_P0 TRIG v(P0) VAL=0.18 RISE=2 TARG v(P0) VAL=1.62 RISE=2
+meas tran TF_P0 TRIG v(P0) VAL=1.62 FALL=1 TARG v(P0) VAL=0.18 FALL=1
+meas tran TR_G0 TRIG v(G0) VAL=0.18 RISE=1 TARG v(G0) VAL=1.62 RISE=1
+meas tran TF_G0 TRIG v(G0) VAL=1.62 FALL=1 TARG v(G0) VAL=0.18 FALL=1
+
+let pwr = -v(vdd)*i(VDD)
+meas tran PAVG AVG pwr FROM=1n TO=160n
+meas tran PMAX MAX pwr FROM=1n TO=160n
+meas tran ETOTAL INTEG pwr FROM=1n TO=160n
+
+.endc
+.end

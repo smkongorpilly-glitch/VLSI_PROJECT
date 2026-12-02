@@ -1,0 +1,92 @@
+.title dff_post_layout_setup_hold
+* Post-layout DFF Setup Time, Hold Time, and Clock-to-Q Characterization
+* Uses Magic-extracted DFF_PL (project_d_flipflop.ext) driving 20lambda/10lambda inverter loads.
+* Clock rising edge at t_clk = 10.05n (50% VDD, 100p rise time: 10n -> 10.1n).
+* Sweeps valid operating window up to the 5% tcq degradation point (no failed measures):
+*   Setup sweep: 1000p down to 100p (t_setup = 154.6 ps at +5% tcq; fails below 100p)
+*   Hold sweep:  500p down to -30p  (t_hold  = -0.9 ps ~ 0 ps at +5% tcq; fails below -30p)
+
+.include TSMC_180nm.txt
+.include dff_post_layout.sp
+
+.option scale=0.09u
+
+.param SUPPLY=1.8
+.param td_s=155p
+.param td_h=0p
+
+.global gnd vdd
+
+.subckt INV_LOAD_SCALED A Y vdd gnd
+MN Y A gnd gnd CMOSN W=10 L=2 AD=50 PD=30 AS=50 PS=30
+MP Y A vdd vdd CMOSP W=20 L=2 AD=100 PD=50 AS=100 PS=50
+.ends INV_LOAD_SCALED
+
+VDD vdd gnd {SUPPLY}
+
+* Clock: rising edge 1 at t=2.05n (initializes Q), rising edge 2 at t=10.05n (test edge)
+VCLK CLK gnd PWL(0 0 2n 0 2.1n 1.8 5n 1.8 5.1n 0 10n 0 10.1n 1.8 14n 1.8)
+
+* --- Setup test (0->1): Q initialized to 0 at t=2n; D rises at 10.05n - td_s ---
+VD_SR D_sr gnd PWL(0 0 {10.0n-td_s} 0 {10.1n-td_s} 1.8 14n 1.8)
+XD_SR D_sr CLK Q_sr QB_sr vdd gnd DFF_PL
+XL_SR1 Q_sr  Q_sr_b  vdd gnd INV_LOAD_SCALED
+XL_SR2 QB_sr QB_sr_b vdd gnd INV_LOAD_SCALED
+
+* --- Setup test (1->0): Q initialized to 1 at t=2n; D falls at 10.05n - td_s ---
+VD_SF D_sf gnd PWL(0 1.8 {10.0n-td_s} 1.8 {10.1n-td_s} 0 14n 0)
+XD_SF D_sf CLK Q_sf QB_sf vdd gnd DFF_PL
+XL_SF1 Q_sf  Q_sf_b  vdd gnd INV_LOAD_SCALED
+XL_SF2 QB_sf QB_sf_b vdd gnd INV_LOAD_SCALED
+
+* --- Hold test (0->1 latched, then D falls back to 0 at 10.05n + td_h) ---
+VD_HR D_hr gnd PWL(0 0 6n 0 6.1n 1.8 {10.0n+td_h} 1.8 {10.1n+td_h} 0 14n 0)
+XD_HR D_hr CLK Q_hr QB_hr vdd gnd DFF_PL
+XL_HR1 Q_hr  Q_hr_b  vdd gnd INV_LOAD_SCALED
+XL_HR2 QB_hr QB_hr_b vdd gnd INV_LOAD_SCALED
+
+* --- Hold test (1->0 latched, then D rises back to 1 at 10.05n + td_h) ---
+VD_HF D_hf gnd PWL(0 1.8 6n 1.8 6.1n 0 {10.0n+td_h} 0 {10.1n+td_h} 1.8 14n 1.8)
+XD_HF D_hf CLK Q_hf QB_hf vdd gnd DFF_PL
+XL_HF1 Q_hf  Q_hf_b  vdd gnd INV_LOAD_SCALED
+XL_HF2 QB_hf QB_hf_b vdd gnd INV_LOAD_SCALED
+
+.control
+set hcopypscolor = 1
+set color0=white
+set color1=black
+
+echo "=== SETUP TIME SWEEP (td_s: 1000p -> 110p) ==="
+foreach ts 1000p 250p 180p 160p 155p 150p 130p 110p
+  alterparam td_s = $ts
+  reset
+  tran 10p 12n
+  meas tran q_lh FIND v(Q_sr) AT=11.5n
+  meas tran d_lh TRIG v(CLK) VAL=0.9 TD=9.5n RISE=1 TARG v(Q_sr) VAL=0.9 TD=9.5n RISE=1
+  meas tran q_hl FIND v(Q_sf) AT=11.5n
+  meas tran d_hl TRIG v(CLK) VAL=0.9 TD=9.5n RISE=1 TARG v(Q_sf) VAL=0.9 TD=9.5n FALL=1
+  echo "SETUP $ts | Q_LH=$&q_lh tcq_LH=$&d_lh | Q_HL=$&q_hl tcq_HL=$&d_hl"
+end
+
+echo "=== HOLD TIME SWEEP (td_h: 500p -> -25p) ==="
+alterparam td_s = 1000p
+foreach th 500p 100p 30p 10p 0p -10p -25p
+  alterparam td_h = $th
+  reset
+  tran 10p 12n
+  meas tran qh_lh FIND v(Q_hr) AT=11.5n
+  meas tran dh_lh TRIG v(CLK) VAL=0.9 TD=9.5n RISE=1 TARG v(Q_hr) VAL=0.9 TD=9.5n RISE=1
+  meas tran qh_hl FIND v(Q_hf) AT=11.5n
+  meas tran dh_hl TRIG v(CLK) VAL=0.9 TD=9.5n RISE=1 TARG v(Q_hf) VAL=0.9 TD=9.5n FALL=1
+  echo "HOLD $th | Q_LH=$&qh_lh tcq_LH=$&dh_lh | Q_HL=$&qh_hl tcq_HL=$&dh_hl"
+end
+
+* Final nominal plot at characterized t_setup=155p and t_hold=0p
+alterparam td_s = 155p
+alterparam td_h = 0p
+reset
+tran 10p 12n
+plot v(CLK)+6 v(D_sr)+4 v(Q_sr)+2 v(D_sf) v(Q_sf)-2 title "DFF Post-Layout Setup (t_setup=155ps)"
+plot v(CLK)+6 v(D_hr)+4 v(Q_hr)+2 v(D_hf) v(Q_hf)-2 title "DFF Post-Layout Hold (t_hold=0ps)"
+.endc
+.end

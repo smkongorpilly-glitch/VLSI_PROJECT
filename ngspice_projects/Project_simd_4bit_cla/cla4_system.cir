@@ -1,0 +1,82 @@
+.title cla4_system
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param width_N={10*LAMBDA}
+.param width_P={20*LAMBDA}
+.param L={2*LAMBDA}
+.param TCLK=990p
+
+.include "TSMC_180nm.txt"
+.include "inv.sp"
+.include "xor.sp"
+.include "and.sp"
+.include "or.sp"
+.include "dff.sp"
+.include "cla_4bit.sp"
+
+.global gnd vdd
+
+VDD vdd 0 {SUPPLY}
+
+VCLK CLK 0 PULSE(0 1.8 {0.5*TCLK} 50p 50p {0.5*TCLK-50p} {TCLK})
+
+VA0 A0_in 0 PWL(0 0 {1.0*TCLK} 0 {1.0*TCLK+50p} 1.8 {4.0*TCLK} 1.8 {4.0*TCLK+50p} 0 {5.0*TCLK} 0 {5.0*TCLK+50p} 1.8 {6.0*TCLK} 1.8 {6.0*TCLK+50p} 0 {7.0*TCLK} 0 {7.0*TCLK+50p} 1.8 {10*TCLK} 1.8)
+VA1 A1_in 0 PWL(0 0 {1.0*TCLK} 0 {1.0*TCLK+50p} 1.8 {10*TCLK} 1.8)
+VA2 A2_in 0 PWL(0 0 {1.0*TCLK} 0 {1.0*TCLK+50p} 1.8 {4.0*TCLK} 1.8 {4.0*TCLK+50p} 0 {5.0*TCLK} 0 {5.0*TCLK+50p} 1.8 {10*TCLK} 1.8)
+VA3 A3_in 0 PWL(0 0 {1.0*TCLK} 0 {1.0*TCLK+50p} 1.8 {6.0*TCLK} 1.8 {6.0*TCLK+50p} 0 {7.0*TCLK} 0 {7.0*TCLK+50p} 1.8 {10*TCLK} 1.8)
+
+VB0 B0_in 0 PWL(0 0 {4.0*TCLK} 0 {4.0*TCLK+50p} 1.8 {10*TCLK} 1.8)
+VB1 B1_in 0 PWL(0 0 {7.0*TCLK} 0 {7.0*TCLK+50p} 1.8 {10*TCLK} 1.8)
+VB2 B2_in 0 PWL(0 0 {4.0*TCLK} 0 {4.0*TCLK+50p} 1.8 {5.0*TCLK} 1.8 {5.0*TCLK+50p} 0 {6.0*TCLK} 0 {6.0*TCLK+50p} 1.8 {10*TCLK} 1.8)
+VB3 B3_in 0 PWL(0 0 {7.0*TCLK} 0 {7.0*TCLK+50p} 1.8 {10*TCLK} 1.8)
+
+VCin Cin_in 0 PWL(0 0 {2.0*TCLK} 0 {2.0*TCLK+50p} 1.8 {3.0*TCLK} 1.8 {3.0*TCLK+50p} 0 {6.0*TCLK} 0 {6.0*TCLK+50p} 1.8 {10*TCLK} 1.8)
+
+XDA0  A0_in  CLK A0  A0b  vdd 0 DFF
+XDA1  A1_in  CLK A1  A1b  vdd 0 DFF
+XDA2  A2_in  CLK A2  A2b  vdd 0 DFF
+XDA3  A3_in  CLK A3  A3b  vdd 0 DFF
+XDB0  B0_in  CLK B0  B0b  vdd 0 DFF
+XDB1  B1_in  CLK B1  B1b  vdd 0 DFF
+XDB2  B2_in  CLK B2  B2b  vdd 0 DFF
+XDB3  B3_in  CLK B3  B3b  vdd 0 DFF
+XDCin Cin_in CLK Cin Cinb vdd 0 DFF
+
+XCLA A0 A1 A2 A3 B0 B1 B2 B3 Cin S0_comb S1_comb S2_comb S3_comb Cout_comb vdd 0 CLA4
+
+XDS0 S0_comb   CLK S0   S0b   vdd 0 DFF
+XDS1 S1_comb   CLK S1   S1b   vdd 0 DFF
+XDS2 S2_comb   CLK S2   S2b   vdd 0 DFF
+XDS3 S3_comb   CLK S3   S3b   vdd 0 DFF
+XDC4 Cout_comb CLK Cout Coutb vdd 0 DFF
+
+XLS0 S0   S0_ld   vdd 0 INV
+XLS1 S1   S1_ld   vdd 0 INV
+XLS2 S2   S2_ld   vdd 0 INV
+XLS3 S3   S3_ld   vdd 0 INV
+XLC4 Cout Cout_ld vdd 0 INV
+
+.control
+set curplottitle=CLA4-Clocked-System
+tran 5p 9.9n
+
+foreach idx 1 2 3 4 5 6 7 8 9
+  let ts = $idx * 990p
+  meas tran s0_$idx   FIND v(S0)   AT=$&ts
+  meas tran s1_$idx   FIND v(S1)   AT=$&ts
+  meas tran s2_$idx   FIND v(S2)   AT=$&ts
+  meas tran s3_$idx   FIND v(S3)   AT=$&ts
+  meas tran cout_$idx FIND v(Cout) AT=$&ts
+end
+
+let pwr = -v(vdd)*i(VDD)
+meas tran PAVG AVG pwr FROM=990p TO=8.91n
+meas tran PMAX MAX pwr FROM=990p TO=8.91n
+meas tran ETOT INTEG pwr FROM=990p TO=8.91n
+let pdp_cin = PAVG * 348.283p
+let pdp_comb = PAVG * 707.887p
+print pdp_cin pdp_comb
+
+plot v(CLK)+10 v(S0)+8 v(S1)+6 v(S2)+4 v(S3)+2 v(Cout)
+.endc
+.end

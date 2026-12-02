@@ -1,0 +1,34 @@
+
+.title DFF Setup Time Characterization
+
+.include "TSMC_180nm.txt"
+.include "dff.sp"
+
+.param width_N=4
+.param width_P=8
+.param LAMBDA=1
+.param TSET=500p
+
+.option scale=0.09u
+
+VDD vdd gnd 1.8
+
+* Data rises TSET before the active clock edge
+VD D gnd PULSE(0 1.8 {10n-TSET} 20p 20p 30n 60n)
+
+VCLK CLK gnd PULSE(0 1.8 10n 50p 50p 10n 20n)
+
+XDFF D CLK Q QB vdd gnd DFF
+
+CLOAD Q gnd 5f
+
+.control
+tran 2p 25n
+
+meas tran q_sample FIND v(Q) AT=12n
+
+print q_sample
+plot v(CLK) v(D) v(Q)
+
+.endc
+.end

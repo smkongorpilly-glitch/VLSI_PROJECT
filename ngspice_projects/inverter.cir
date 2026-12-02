@@ -1,0 +1,38 @@
+
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param width_N={10*LAMBDA}
+.param width_P={20*LAMBDA}
+.global gnd vdd
+Vdd vdd 0 {SUPPLY}
+Vin a 0 PULSE(0 1.8 0 100p 100p 10n 20n)
+M1 b a gnd gnd CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M2 b a vdd vdd CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+.control
+.set hcopypscolor = 1
+.set color0=white
+.set color1=black
+dc Vin 0 1.8 0.005
+plot v(b) vs v(a)
+meas dc Vswitch FIND v(a) WHEN v(b)=0.9
+meas dc VOH MAX v(b)
+meas dc VOL MIN v(b)
+tran 10p 100n
+plot v(a) v(b)
+meas tran trise
++ TRIG v(b) VAL=0.18 RISE=1
++ TARG v(b) VAL=1.62 RISE=1
+meas tran tfall
++ TRIG v(b) VAL=1.62 FALL=1
++ TARG v(b) VAL=0.18 FALL=1
+meas tran tPHL
++ TRIG v(a) VAL=0.9 RISE=1
++ TARG v(b) VAL=0.9 FALL=1
+meas tran tPLH
++ TRIG v(a) VAL=0.9 FALL=1
++ TARG v(b) VAL=0.9 RISE=1
+.endc
+.end

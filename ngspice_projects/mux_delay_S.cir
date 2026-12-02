@@ -1,0 +1,42 @@
+.title MUX Select-to-Y Delay
+
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param width_N={10*LAMBDA}
+.param width_P={20*LAMBDA}
+.param L={2*LAMBDA}
+
+.include "TSMC_180nm.txt"
+.include "mux2x1.sp"
+
+.global gnd vdd
+
+VDD vdd 0 {SUPPLY}
+
+VA A 0 1.8
+VB B 0 0
+VS S 0 PULSE(0 1.8 5n 100p 100p 5n 20n)
+
+X1 A B S Y vdd 0 MUX2X1
+CL Y 0 10f
+
+.control
+
+tran 10p 45n
+
+* S rising causes Y falling
+meas tran tS_fall TRIG v(S) VAL=0.9 RISE=1 TARG v(Y) VAL=0.9 FALL=1
+
+* S falling causes Y rising
+meas tran tS_rise TRIG v(S) VAL=0.9 FALL=1 TARG v(Y) VAL=0.9 RISE=1
+
+let tS_avg = (tS_rise+tS_fall)/2
+
+print tS_rise
+print tS_fall
+print tS_avg
+
+plot v(S) v(Y)
+
+.endc
+.end

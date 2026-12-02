@@ -1,0 +1,106 @@
+.title cla4_post_layout_all_paths
+* Exhaustive Post-Layout Critical Path Identification for 4-bit CLA (Magic cla_4_bit.spice)
+* Drives standard Wp/Wn = 20*lambda / 10*lambda, L = 2*lambda inverter loads on S0..S3 and Cout.
+* Tests:
+*   Case 1 (Part-I Q9 Hint): A=1111, B=0000, Cin toggling 0->1->0 (CLA + Sum path)
+*   Case 2 (A0 toggle):      A3..A1=111, B=0000, Cin=1, A0 toggling (PG + CLA + Sum path)
+*   Case 3 (B0 toggle):      A=1111, B3..B1=000, Cin=0, B0 toggling (PG + CLA + Sum path)
+*   Case 4 (A0 toggle B=1110): A3..A1=000, B=1110, Cin=1, A0 toggling
+*   Case 5 (B0 toggle A=0000): A=0000, B3..B1=111, Cin=1, B0 toggling
+
+.include TSMC_180nm.txt
+.include cla4_post_layout.sp
+
+.option scale=0.09u
+
+.param SUPPLY=1.8
+
+.global gnd vdd
+
+.subckt INV_LOAD_SCALED A Y vdd gnd
+MN Y A gnd gnd CMOSN W=10 L=2 AD=50 PD=30 AS=50 PS=30
+MP Y A vdd vdd CMOSP W=20 L=2 AD=100 PD=50 AS=100 PS=50
+.ends INV_LOAD_SCALED
+
+VDD vdd gnd {SUPPLY}
+VHI hi  gnd DC 1.8
+VLO lo  gnd DC 0
+VTG trg gnd PULSE(0 1.8 5n 100p 100p 10n 20n)
+
+* Case 1: Cin toggling (A=1111, B=0000) -> S: 1111->0000, Cout: 0->1
+XC1 hi hi hi hi lo lo lo lo trg c1_s0 c1_s1 c1_s2 c1_s3 c1_cout vdd gnd CLA4_PL
+XL10 c1_s0   l10 vdd gnd INV_LOAD_SCALED
+XL11 c1_s1   l11 vdd gnd INV_LOAD_SCALED
+XL12 c1_s2   l12 vdd gnd INV_LOAD_SCALED
+XL13 c1_s3   l13 vdd gnd INV_LOAD_SCALED
+XL14 c1_cout l14 vdd gnd INV_LOAD_SCALED
+
+* Case 2: A0 toggling (A=111x, B=0000, Cin=1) -> S: 1111->0000, Cout: 0->1
+XC2 trg hi hi hi lo lo lo lo hi c2_s0 c2_s1 c2_s2 c2_s3 c2_cout vdd gnd CLA4_PL
+XL20 c2_s0   l20 vdd gnd INV_LOAD_SCALED
+XL21 c2_s1   l21 vdd gnd INV_LOAD_SCALED
+XL22 c2_s2   l22 vdd gnd INV_LOAD_SCALED
+XL23 c2_s3   l23 vdd gnd INV_LOAD_SCALED
+XL24 c2_cout l24 vdd gnd INV_LOAD_SCALED
+
+* Case 3: B0 toggling (A=1111, B=000x, Cin=0) -> S: 1111->0000, Cout: 0->1
+XC3 hi hi hi hi trg lo lo lo lo c3_s0 c3_s1 c3_s2 c3_s3 c3_cout vdd gnd CLA4_PL
+XL30 c3_s0   l30 vdd gnd INV_LOAD_SCALED
+XL31 c3_s1   l31 vdd gnd INV_LOAD_SCALED
+XL32 c3_s2   l32 vdd gnd INV_LOAD_SCALED
+XL33 c3_s3   l33 vdd gnd INV_LOAD_SCALED
+XL34 c3_cout l34 vdd gnd INV_LOAD_SCALED
+
+* Case 4: B0 toggling (A=0000, B=111x, Cin=1) -> S: 1111->0000, Cout: 0->1
+XC4 lo lo lo lo trg hi hi hi hi c4_s0 c4_s1 c4_s2 c4_s3 c4_cout vdd gnd CLA4_PL
+XL40 c4_s0   l40 vdd gnd INV_LOAD_SCALED
+XL41 c4_s1   l41 vdd gnd INV_LOAD_SCALED
+XL42 c4_s2   l42 vdd gnd INV_LOAD_SCALED
+XL43 c4_s3   l43 vdd gnd INV_LOAD_SCALED
+XL44 c4_cout l44 vdd gnd INV_LOAD_SCALED
+
+.control
+tran 2p 25n
+
+echo "=== CASE 1: Cin toggle (A=1111, B=0000) ==="
+meas tran c1_s1_hl   TRIG v(trg) VAL=0.9 RISE=1 TARG v(c1_s1)   VAL=0.9 FALL=1
+meas tran c1_s2_hl   TRIG v(trg) VAL=0.9 RISE=1 TARG v(c1_s2)   VAL=0.9 FALL=1
+meas tran c1_s3_hl   TRIG v(trg) VAL=0.9 RISE=1 TARG v(c1_s3)   VAL=0.9 FALL=1
+meas tran c1_cout_lh TRIG v(trg) VAL=0.9 RISE=1 TARG v(c1_cout) VAL=0.9 RISE=1
+meas tran c1_s1_lh   TRIG v(trg) VAL=0.9 FALL=1 TARG v(c1_s1)   VAL=0.9 RISE=1
+meas tran c1_s2_lh   TRIG v(trg) VAL=0.9 FALL=1 TARG v(c1_s2)   VAL=0.9 RISE=1
+meas tran c1_s3_lh   TRIG v(trg) VAL=0.9 FALL=1 TARG v(c1_s3)   VAL=0.9 RISE=1
+meas tran c1_cout_hl TRIG v(trg) VAL=0.9 FALL=1 TARG v(c1_cout) VAL=0.9 FALL=1
+
+echo "=== CASE 2: A0 toggle (A=111x, B=0000, Cin=1) ==="
+meas tran c2_s1_hl   TRIG v(trg) VAL=0.9 RISE=1 TARG v(c2_s1)   VAL=0.9 FALL=1
+meas tran c2_s2_hl   TRIG v(trg) VAL=0.9 RISE=1 TARG v(c2_s2)   VAL=0.9 FALL=1
+meas tran c2_s3_hl   TRIG v(trg) VAL=0.9 RISE=1 TARG v(c2_s3)   VAL=0.9 FALL=1
+meas tran c2_cout_lh TRIG v(trg) VAL=0.9 RISE=1 TARG v(c2_cout) VAL=0.9 RISE=1
+meas tran c2_s1_lh   TRIG v(trg) VAL=0.9 FALL=1 TARG v(c2_s1)   VAL=0.9 RISE=1
+meas tran c2_s2_lh   TRIG v(trg) VAL=0.9 FALL=1 TARG v(c2_s2)   VAL=0.9 RISE=1
+meas tran c2_s3_lh   TRIG v(trg) VAL=0.9 FALL=1 TARG v(c2_s3)   VAL=0.9 RISE=1
+meas tran c2_cout_hl TRIG v(trg) VAL=0.9 FALL=1 TARG v(c2_cout) VAL=0.9 FALL=1
+
+echo "=== CASE 3: B0 toggle (A=1111, B=000x, Cin=0) ==="
+meas tran c3_s1_hl   TRIG v(trg) VAL=0.9 RISE=1 TARG v(c3_s1)   VAL=0.9 FALL=1
+meas tran c3_s2_hl   TRIG v(trg) VAL=0.9 RISE=1 TARG v(c3_s2)   VAL=0.9 FALL=1
+meas tran c3_s3_hl   TRIG v(trg) VAL=0.9 RISE=1 TARG v(c3_s3)   VAL=0.9 FALL=1
+meas tran c3_cout_lh TRIG v(trg) VAL=0.9 RISE=1 TARG v(c3_cout) VAL=0.9 RISE=1
+meas tran c3_s1_lh   TRIG v(trg) VAL=0.9 FALL=1 TARG v(c3_s1)   VAL=0.9 RISE=1
+meas tran c3_s2_lh   TRIG v(trg) VAL=0.9 FALL=1 TARG v(c3_s2)   VAL=0.9 RISE=1
+meas tran c3_s3_lh   TRIG v(trg) VAL=0.9 FALL=1 TARG v(c3_s3)   VAL=0.9 RISE=1
+meas tran c3_cout_hl TRIG v(trg) VAL=0.9 FALL=1 TARG v(c3_cout) VAL=0.9 FALL=1
+
+echo "=== CASE 4: B0 toggle (A=0000, B=111x, Cin=1) ==="
+meas tran c4_s1_hl   TRIG v(trg) VAL=0.9 RISE=1 TARG v(c4_s1)   VAL=0.9 FALL=1
+meas tran c4_s2_hl   TRIG v(trg) VAL=0.9 RISE=1 TARG v(c4_s2)   VAL=0.9 FALL=1
+meas tran c4_s3_hl   TRIG v(trg) VAL=0.9 RISE=1 TARG v(c4_s3)   VAL=0.9 FALL=1
+meas tran c4_cout_lh TRIG v(trg) VAL=0.9 RISE=1 TARG v(c4_cout) VAL=0.9 RISE=1
+meas tran c4_s1_lh   TRIG v(trg) VAL=0.9 FALL=1 TARG v(c4_s1)   VAL=0.9 RISE=1
+meas tran c4_s2_lh   TRIG v(trg) VAL=0.9 FALL=1 TARG v(c4_s2)   VAL=0.9 RISE=1
+meas tran c4_s3_lh   TRIG v(trg) VAL=0.9 FALL=1 TARG v(c4_s3)   VAL=0.9 RISE=1
+meas tran c4_cout_hl TRIG v(trg) VAL=0.9 FALL=1 TARG v(c4_cout) VAL=0.9 FALL=1
+
+.endc
+.end

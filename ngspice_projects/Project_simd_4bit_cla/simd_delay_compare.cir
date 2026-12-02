@@ -1,0 +1,112 @@
+.title simd_delay_compare
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param width_N={10*LAMBDA}
+.param width_P={20*LAMBDA}
+.param L={2*LAMBDA}
+
+.include "TSMC_180nm.txt"
+.include "inv.sp"
+.include "xor.sp"
+.include "and.sp"
+.include "or.sp"
+.include "mux2x1.sp"
+.include "cla_4bit.sp"
+.include "baseline_8bit_cla.sp"
+.include "simd_8bit_cla.sp"
+
+.global gnd vdd
+
+VDD vdd 0 {SUPPLY}
+
+VA0 A0 0 DC 1.8
+VA1 A1 0 DC 1.8
+VA2 A2 0 DC 1.8
+VA3 A3 0 DC 1.8
+VA4 A4 0 DC 1.8
+VA5 A5 0 DC 1.8
+VA6 A6 0 DC 1.8
+VA7 A7 0 DC 1.8
+
+VB0 B0 0 DC 0
+VB1 B1 0 DC 0
+VB2 B2 0 DC 0
+VB3 B3 0 DC 0
+VB4 B4 0 DC 0
+VB5 B5 0 DC 0
+VB6 B6 0 DC 0
+VB7 B7 0 DC 0
+
+VCin0 Cin0 0 PULSE(0 1.8 5n 100p 100p 10n 20n)
+
+XBASE A0 A1 A2 A3 A4 A5 A6 A7 B0 B1 B2 B3 B4 B5 B6 B7 Cin0
++ Sb0 Sb1 Sb2 Sb3 Sb4 Sb5 Sb6 Sb7 Coutb vdd 0 CLA8_BASE
+
+XLB0 Sb0 Sb0_ld vdd 0 INV
+XLB1 Sb1 Sb1_ld vdd 0 INV
+XLB2 Sb2 Sb2_ld vdd 0 INV
+XLB3 Sb3 Sb3_ld vdd 0 INV
+XLB4 Sb4 Sb4_ld vdd 0 INV
+XLB5 Sb5 Sb5_ld vdd 0 INV
+XLB6 Sb6 Sb6_ld vdd 0 INV
+XLB7 Sb7 Sb7_ld vdd 0 INV
+XLBC Coutb Coutb_ld vdd 0 INV
+
+VMODE0 mode0 0 DC 0
+XSIMD0 A0 A1 A2 A3 A4 A5 A6 A7 B0 B1 B2 B3 B4 B5 B6 B7 Cin0 mode0
++ Ss0 Ss1 Ss2 Ss3 Ss4 Ss5 Ss6 Ss7 Couts0 vdd 0 CLA8_SIMD
+
+XLS0_0 Ss0 Ss0_ld vdd 0 INV
+XLS0_1 Ss1 Ss1_ld vdd 0 INV
+XLS0_2 Ss2 Ss2_ld vdd 0 INV
+XLS0_3 Ss3 Ss3_ld vdd 0 INV
+XLS0_4 Ss4 Ss4_ld vdd 0 INV
+XLS0_5 Ss5 Ss5_ld vdd 0 INV
+XLS0_6 Ss6 Ss6_ld vdd 0 INV
+XLS0_7 Ss7 Ss7_ld vdd 0 INV
+XLS0_C Couts0 Couts0_ld vdd 0 INV
+
+VMODE1 mode1 0 DC 1.8
+VB4_m1 B4_m1 0 PULSE(0 1.8 5n 100p 100p 10n 20n)
+XSIMD1 A0 A1 A2 A3 A4 A5 A6 A7 B0 B1 B2 B3 B4_m1 B5 B6 B7 Cin0 mode1
++ Sm0 Sm1 Sm2 Sm3 Sm4 Sm5 Sm6 Sm7 Couts1 vdd 0 CLA8_SIMD
+
+XLS1_0 Sm0 Sm0_ld vdd 0 INV
+XLS1_1 Sm1 Sm1_ld vdd 0 INV
+XLS1_2 Sm2 Sm2_ld vdd 0 INV
+XLS1_3 Sm3 Sm3_ld vdd 0 INV
+XLS1_4 Sm4 Sm4_ld vdd 0 INV
+XLS1_5 Sm5 Sm5_ld vdd 0 INV
+XLS1_6 Sm6 Sm6_ld vdd 0 INV
+XLS1_7 Sm7 Sm7_ld vdd 0 INV
+XLS1_C Couts1 Couts1_ld vdd 0 INV
+
+.control
+set curplottitle=SIMD-vs-Baseline-Delay-Compare
+tran 2p 25n
+
+meas tran tphl_base_S7   TRIG v(Cin0) VAL=0.9 RISE=1 TARG v(Sb7)   VAL=0.9 FALL=1
+meas tran tplh_base_S7   TRIG v(Cin0) VAL=0.9 FALL=1 TARG v(Sb7)   VAL=0.9 RISE=1
+meas tran tplh_base_Cout TRIG v(Cin0) VAL=0.9 RISE=1 TARG v(Coutb) VAL=0.9 RISE=1
+meas tran tphl_base_Cout TRIG v(Cin0) VAL=0.9 FALL=1 TARG v(Coutb) VAL=0.9 FALL=1
+
+meas tran tphl_simd0_S7   TRIG v(Cin0) VAL=0.9 RISE=1 TARG v(Ss7)    VAL=0.9 FALL=1
+meas tran tplh_simd0_S7   TRIG v(Cin0) VAL=0.9 FALL=1 TARG v(Ss7)    VAL=0.9 RISE=1
+meas tran tplh_simd0_Cout TRIG v(Cin0) VAL=0.9 RISE=1 TARG v(Couts0) VAL=0.9 RISE=1
+meas tran tphl_simd0_Cout TRIG v(Cin0) VAL=0.9 FALL=1 TARG v(Couts0) VAL=0.9 FALL=1
+
+meas tran tphl_simd1_S3   TRIG v(Cin0)  VAL=0.9 RISE=1 TARG v(Sm3)    VAL=0.9 FALL=1
+meas tran tplh_simd1_S3   TRIG v(Cin0)  VAL=0.9 FALL=1 TARG v(Sm3)    VAL=0.9 RISE=1
+meas tran tphl_simd1_S7   TRIG v(B4_m1) VAL=0.9 RISE=1 TARG v(Sm7)    VAL=0.9 FALL=1
+meas tran tplh_simd1_S7   TRIG v(B4_m1) VAL=0.9 FALL=1 TARG v(Sm7)    VAL=0.9 RISE=1
+meas tran tplh_simd1_Cout TRIG v(B4_m1) VAL=0.9 RISE=1 TARG v(Couts1) VAL=0.9 RISE=1
+
+let delta_tpd_riseCin = (tphl_simd0_S7 - tphl_base_S7) * 1e12
+let pct_riseCin = ((tphl_simd0_S7 - tphl_base_S7) / tphl_base_S7) * 100
+let delta_tpd_fallCin = (tplh_simd0_S7 - tplh_base_S7) * 1e12
+let pct_fallCin = ((tplh_simd0_S7 - tplh_base_S7) / tplh_base_S7) * 100
+
+print delta_tpd_riseCin pct_riseCin delta_tpd_fallCin pct_fallCin
+plot v(Cin0)+4 v(Sb7)+2 v(Ss7)
+.endc
+.end

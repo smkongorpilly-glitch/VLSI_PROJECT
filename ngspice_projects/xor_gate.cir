@@ -1,0 +1,143 @@
+
+.include "TSMC_180nm.txt"
+
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+
+.param width_N={10*LAMBDA}
+.param width_P={20*LAMBDA}
+
+.global gnd vdd
+
+* POWER SUPPLY
+Vdd vdd 0 {SUPPLY}
+
+* INPUT SIGNALS
+* A: 20 ns HIGH, 20 ns LOW
+* B: 40 ns HIGH, 40 ns LOW, delayed by 10 ns
+* The delay prevents simultaneous input transitions.
+
+VinA a 0 PULSE(0 1.8 0 100p 100p 20n 40n)
+VinB b 0 PULSE(0 1.8 10n 100p 100p 40n 80n)
+
+* OUTPUT LOAD
+CL y 0 10f
+* A-bar
+MA1 ab a vdd vdd CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
++ AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+
+MA2 ab a gnd gnd CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N}
++ AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+
+* B-bar
+MB1 bb b vdd vdd CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
++ AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+
+MB2 bb b gnd gnd CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N}
++ AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+* Branch 1: A=0, B=1
+M1 y a n1 vdd CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
++ AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+
+M2 n1 bb vdd vdd CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
++ AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+
+* Branch 2: A=1, B=0
+M3 y ab n2 vdd CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
++ AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+
+M4 n2 b vdd vdd CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
++ AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+* Branch 1: A=1, B=1
+M5 y a n3 gnd CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N}
++ AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+
+M6 n3 b gnd gnd CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N}
++ AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+
+* Branch 2: A=0, B=0
+M7 y ab n4 gnd CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N}
++ AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+
+M8 n4 bb gnd gnd CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N}
++ AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+.control
+
+set noaskquit
+set color0=white
+set color1=black
+set xbrushwidth=2
+
+* TRANSIENT ANALYSIS
+tran 10p 160n
+
+plot v(a) title "XOR INPUT A" xlabel "Time (ns)" ylabel "Voltage (V)" xlimit 0n 160n ylimit -0.2 2.0
+
+plot v(b) title "XOR INPUT B" xlabel "Time (ns)" ylabel "Voltage (V)" xlimit 0n 160n ylimit -0.2 2.0
+
+plot v(y) title "XOR OUTPUT Y" xlabel "Time (ns)" ylabel "Voltage (V)" xlimit 0n 160n ylimit -0.2 2.0
+
+plot v(a) v(b) v(y) title "XOR FUNCTIONALITY: A, B AND Y" xlabel "Time (ns)" ylabel "Voltage (V)" xlimit 0n 160n ylimit -0.2 2.0
+
+
+
+* A=0, B=1: stable XOR output HIGH
+meas tran VOH AVG v(y) FROM=25n TO=35n
+
+* A=0, B=0: stable XOR output LOW
+meas tran VOL AVG v(y) FROM=65n TO=75n
+
+* Actual transient extrema
+meas tran VMAX MAX v(y) FROM=0n TO=160n
+meas tran VMIN MIN v(y) FROM=0n TO=160n
+
+* First output rising transition
+meas tran TR TRIG v(y) VAL=0.18 RISE=1
++ TARG v(y) VAL=1.62 RISE=1
+
+* First output falling transition
+meas tran TF TRIG v(y) VAL=1.62 FALL=1
++ TARG v(y) VAL=0.18 FALL=1
+
+* A falls at 20 ns while B is HIGH.
+* XOR output rises.
+* This is the SECOND output rising transition.
+meas tran TPLH TRIG v(a) VAL=0.9 FALL=1
++ TARG v(y) VAL=0.9 RISE=2
+
+* A falls at 60 ns while B is LOW.
+* XOR output falls.
+* This is the THIRD output falling transition.
+meas tran TPHL TRIG v(a) VAL=0.9 FALL=2
++ TARG v(y) VAL=0.9 FALL=3
+
+* Average propagation delay
+let TPAVG = (TPLH + TPHL)/2
+
+
+let psupply = -v(vdd)*i(Vdd)
+
+meas tran PAVG AVG psupply FROM=0n TO=160n
+meas tran PMAX MAX psupply FROM=0n TO=160n
+
+
+print VOH VOL VMAX VMIN
+print TR TF TPLH TPHL TPAVG
+print PAVG PMAX
+
+
+.endc
+
+.end

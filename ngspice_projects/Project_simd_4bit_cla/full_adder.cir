@@ -1,0 +1,50 @@
+.title full_adder
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param width_N={10*LAMBDA}
+.param width_P={20*LAMBDA}
+.param L={2*LAMBDA}
+
+.include "TSMC_180nm.txt"
+
+.include "xor.sp"
+.include "and.sp"
+.include "or.sp"
+.include "full_adder.sp"
+
+.global gnd vdd
+
+VDD vdd 0 {SUPPLY}
+
+VA A 0 PULSE(0 1.8 0 100p 100p 40n 80n)
+
+VB B 0 PULSE(0 1.8 0 100p 100p 20n 40n)
+
+VC Cin 0 PULSE(0 1.8 0 100p 100p 10n 20n)
+
+XFA A B Cin SUM COUT vdd 0 FULL_ADDER
+
+CSUM SUM 0 10f
+CCOUT COUT 0 10f
+
+.control
+
+tran 10p 80n
+
+plot v(A) v(B) v(Cin) v(SUM) v(COUT)
+
+plot v(SUM)
+plot v(COUT)
+
+let pwr = -v(vdd)*i(VDD)
+
+plot pwr
+
+meas tran PAVG AVG pwr FROM=1n TO=80n
+meas tran PMAX MAX pwr FROM=1n TO=80n
+
+meas tran ETOTAL INTEG pwr FROM=1n TO=80n
+
+.endc
+
+.end

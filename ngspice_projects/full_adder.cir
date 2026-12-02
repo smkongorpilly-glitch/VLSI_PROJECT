@@ -1,0 +1,64 @@
+
+* ==========================================
+* FULL ADDER TESTBENCH
+* ==========================================
+
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param width_N={10*LAMBDA}
+.param width_P={20*LAMBDA}
+.param L={2*LAMBDA}
+
+.include "TSMC_180nm.txt"
+
+.include "xor.sp"
+.include "and.sp"
+.include "or.sp"
+.include "full_adder.sp"
+
+.global gnd vdd
+
+VDD vdd 0 {SUPPLY}
+
+* Input A: changes every 40 ns
+VA A 0 PULSE(0 1.8 0 100p 100p 40n 80n)
+
+* Input B: changes every 20 ns
+VB B 0 PULSE(0 1.8 0 100p 100p 20n 40n)
+
+* Input Cin: changes every 10 ns
+VC Cin 0 PULSE(0 1.8 0 100p 100p 10n 20n)
+
+* Full adder instance
+XFA A B Cin SUM COUT vdd 0 FULL_ADDER
+
+* Output loads
+CSUM SUM 0 10f
+CCOUT COUT 0 10f
+
+.control
+
+tran 10p 80n
+
+* Plot inputs and outputs
+plot v(A) v(B) v(Cin) v(SUM) v(COUT)
+
+* Individual output plots
+plot v(SUM)
+plot v(COUT)
+
+* Power
+let pwr = -v(vdd)*i(VDD)
+
+plot pwr
+
+* Average and maximum power
+meas tran PAVG AVG pwr FROM=1n TO=80n
+meas tran PMAX MAX pwr FROM=1n TO=80n
+
+* Total energy
+meas tran ETOTAL INTEG pwr FROM=1n TO=80n
+
+.endc
+
+.end

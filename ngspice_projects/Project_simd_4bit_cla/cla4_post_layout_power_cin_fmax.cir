@@ -1,0 +1,71 @@
+.title cla4_post_layout_power_cin_fmax
+* Post-Layout Dynamic Power & PDP of 4-bit CLA Core at Q10 fmax (Cin critical path)
+* Q9 Hint critical path: A=1111_2, B=0000_2, Cin toggling 0 -> 1 -> 0
+*   t_pd,max(Cin) = 486.57 ps, t_setup = 154.6 ps, t_hold = 0 ps
+*   f_max (Q10 formula) = 1 / (486.57p + 154.6p + 0) = 1.5597 GHz (T_min = 641.2 ps)
+* Simulates continuous switching at T = 642 ps (f_clk = 1.558 GHz, Cin period = 2*T = 1.284 ns)
+* while driving 20lambda/10lambda inverter loads on S0..S3 and Cout.
+
+.include TSMC_180nm.txt
+.include cla4_post_layout.sp
+
+.option scale=0.09u
+
+.param SUPPLY=1.8
+.param TCLK=642p
+
+.global gnd vdd
+
+.subckt INV_LOAD_SCALED A Y vdd gnd
+MN Y A gnd gnd CMOSN W=10 L=2 AD=50 PD=30 AS=50 PS=30
+MP Y A vdd vdd CMOSP W=20 L=2 AD=100 PD=50 AS=100 PS=50
+.ends INV_LOAD_SCALED
+
+VDD vdd gnd {SUPPLY}
+
+VA0 A0 gnd DC 1.8
+VA1 A1 gnd DC 1.8
+VA2 A2 gnd DC 1.8
+VA3 A3 gnd DC 1.8
+VB0 B0 gnd DC 0
+VB1 B1 gnd DC 0
+VB2 B2 gnd DC 0
+VB3 B3 gnd DC 0
+
+* Cin flips every TCLK = 642 ps (worst-case 100% activity at fmax = 1.558 GHz)
+VCin Cin gnd PULSE(0 1.8 {TCLK} 50p 50p {TCLK-50p} {2*TCLK})
+
+XCLA A0 A1 A2 A3 B0 B1 B2 B3 Cin S0 S1 S2 S3 Cout vdd gnd CLA4_PL
+
+XLS0 S0   S0_ld   vdd gnd INV_LOAD_SCALED
+XLS1 S1   S1_ld   vdd gnd INV_LOAD_SCALED
+XLS2 S2   S2_ld   vdd gnd INV_LOAD_SCALED
+XLS3 S3   S3_ld   vdd gnd INV_LOAD_SCALED
+XLC4 Cout Cout_ld vdd gnd INV_LOAD_SCALED
+
+.control
+set hcopypscolor = 1
+set color0=white
+set color1=black
+
+tran 2p 7.704n
+
+let pwr = -v(vdd)*i(VDD)
+* Measure average power over 10 full clock cycles (1.284n to 7.704n = 6.42 ns)
+meas tran PAVG_FMAX AVG pwr FROM=1.284n TO=7.704n
+meas tran PMAX_FMAX MAX pwr FROM=1.284n TO=7.704n
+meas tran ETOT_10CYC INTEG pwr FROM=1.284n TO=7.704n
+
+* Verify outputs reach full rail before next Cin toggle
+meas tran S1_lo   MIN v(S1)   FROM=1.284n TO=2.568n
+meas tran S1_hi   MAX v(S1)   FROM=1.284n TO=2.568n
+meas tran Cout_lo MIN v(Cout) FROM=1.284n TO=2.568n
+meas tran Cout_hi MAX v(Cout) FROM=1.284n TO=2.568n
+
+let pdp_cin = PAVG_FMAX * 486.57p
+print PAVG_FMAX PMAX_FMAX pdp_cin
+
+plot v(Cin)+10 v(S0)+8 v(S1)+6 v(S2)+4 v(S3)+2 v(Cout)
+plot pwr
+.endc
+.end
