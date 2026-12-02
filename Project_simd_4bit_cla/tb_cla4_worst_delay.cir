@@ -1,0 +1,46 @@
+.title cla4_worst_case_delay
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param width_N={10*LAMBDA}
+.param width_P={20*LAMBDA}
+.param L={2*LAMBDA}
+
+.include "TSMC_180nm.txt"
+.include "cla_4bit_post_layout.sp"
+
+.global gnd vdd
+
+VDD vdd 0 {SUPPLY}
+
+VA0 A0 0 DC 1.8
+VA1 A1 0 DC 1.8
+VA2 A2 0 DC 0
+VA3 A3 0 DC 1.8
+
+VB0 B0 0 DC 0
+VB1 B1 0 DC 0
+VB2 B2 0 PULSE(0 1.8 5n 100p 100p 10n 20n)
+VB3 B3 0 DC 0
+
+VCin Cin 0 DC 1.8
+
+XCLA A0 A1 A2 A3 B0 B1 B2 B3 Cin S0 S1 S2 S3 Cout vdd 0 CLA4_PL
+CS0 S0 0 10f
+CS1 S1 0 10f
+CS2 S2 0 10f
+CS3 S3 0 10f
+CCout Cout 0 10f
+
+.control
+tran 2p 25n
+
+meas tran tplh_Cout TRIG v(B2) VAL=0.9 RISE=1 TARG v(Cout) VAL=0.9 RISE=1
+meas tran tphl_Cout TRIG v(B2) VAL=0.9 FALL=1 TARG v(Cout) VAL=0.9 FALL=1
+meas tran tphl_S3   TRIG v(B2) VAL=0.9 RISE=1 TARG v(S3)   VAL=0.9 FALL=1
+meas tran tplh_S3   TRIG v(B2) VAL=0.9 FALL=1 TARG v(S3)   VAL=0.9 RISE=1
+
+let tpd_max = max(max(tplh_Cout, tphl_Cout), max(tphl_S3, tplh_S3))
+print tpd_max
+.endc
+
+.end

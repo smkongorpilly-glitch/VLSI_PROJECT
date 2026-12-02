@@ -1,0 +1,45 @@
+* SPICE3 file created from project_2x1_mux.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 inverter_0/out inverter_0/in inverter_0/gnd Gnd nfet w=4 l=2
++  ad=20 pd=18 as=20 ps=18
+M1001 inverter_0/out inverter_0/in inverter_0/vdd inverter_0/w_n8_n5# pfet w=8 l=2
++  ad=40 pd=26 as=40 ps=26
+M1002 project_and_0/inverter_0/in inverter_0/out project_and_0/project_nand_0/a_n2_n39# Gnd nfet w=8 l=2
++  ad=64 pd=32 as=120 ps=46
+M1003 project_and_0/inverter_0/vdd inverter_0/out project_and_0/inverter_0/in project_and_0/project_nand_0/w_n17_n8# pfet w=8 l=2
++  ad=168 pd=90 as=120 ps=46
+M1004 project_and_0/project_nand_0/a_n2_n39# project_and_0/project_nand_0/a project_and_0/inverter_0/gnd Gnd nfet w=8 l=2
++  ad=0 pd=0 as=84 ps=50
+M1005 project_and_0/inverter_0/in project_and_0/project_nand_0/a project_and_0/inverter_0/vdd project_and_0/project_nand_0/w_n17_n8# pfet w=8 l=2
++  ad=0 pd=0 as=0 ps=0
+M1006 project_or_0/project_nor_0/a project_and_0/inverter_0/in project_and_0/inverter_0/gnd Gnd nfet w=4 l=2
++  ad=40 pd=36 as=0 ps=0
+M1007 project_or_0/project_nor_0/a project_and_0/inverter_0/in project_and_0/inverter_0/vdd project_and_0/inverter_0/w_n8_n5# pfet w=8 l=2
++  ad=80 pd=52 as=0 ps=0
+M1008 project_or_0/m1_n36_48# project_or_0/project_nor_0/a project_or_0/project_nor_0/gnd Gnd nfet w=4 l=2
++  ad=80 pd=48 as=148 ps=98
+M1009 project_or_0/m1_n36_48# project_or_0/project_nor_0/b project_or_0/project_nor_0/a_n9_n10# project_or_0/project_nor_0/w_n30_n18# pfet w=16 l=2
++  ad=176 pd=54 as=320 ps=72
+M1010 project_or_0/project_nor_0/a_n9_n10# project_or_0/project_nor_0/a project_or_0/project_nor_0/vdd project_or_0/project_nor_0/w_n30_n18# pfet w=16 l=2
++  ad=0 pd=0 as=224 ps=82
+M1011 project_or_0/project_nor_0/gnd project_or_0/project_nor_0/b project_or_0/m1_n36_48# Gnd nfet w=4 l=2
++  ad=0 pd=0 as=0 ps=0
+M1012 project_or_0/project_inverter_0/a_3_n42# project_or_0/m1_n36_48# project_or_0/project_nor_0/vdd project_or_0/project_inverter_0/w_n11_n19# pfet w=8 l=2
++  ad=56 pd=30 as=0 ps=0
+M1013 project_or_0/project_inverter_0/a_3_n42# project_or_0/m1_n36_48# project_or_0/project_nor_0/gnd Gnd nfet w=4 l=2
++  ad=28 pd=22 as=0 ps=0
+M1014 project_and_1/inverter_0/in project_and_1/project_nand_0/b project_and_1/project_nand_0/a_n2_n39# Gnd nfet w=8 l=2
++  ad=64 pd=32 as=120 ps=46
+M1015 project_and_1/inverter_0/vdd project_and_1/project_nand_0/b project_and_1/inverter_0/in project_and_1/project_nand_0/w_n17_n8# pfet w=8 l=2
++  ad=168 pd=90 as=120 ps=46
+M1016 project_and_1/project_nand_0/a_n2_n39# inverter_0/in project_and_1/inverter_0/gnd Gnd nfet w=8 l=2
++  ad=0 pd=0 as=84 ps=50
+M1017 project_and_1/inverter_0/in inverter_0/in project_and_1/inverter_0/vdd project_and_1/project_nand_0/w_n17_n8# pfet w=8 l=2
++  ad=0 pd=0 as=0 ps=0
+M1018 project_or_0/project_nor_0/a project_and_1/inverter_0/in project_and_1/inverter_0/gnd Gnd nfet w=4 l=2
++  ad=0 pd=0 as=0 ps=0
+M1019 project_or_0/project_nor_0/a project_and_1/inverter_0/in project_and_1/inverter_0/vdd project_and_1/inverter_0/w_n8_n5# pfet w=8 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 project_or_0/project_nor_0/w_n30_n18# Gnd 2.17fF

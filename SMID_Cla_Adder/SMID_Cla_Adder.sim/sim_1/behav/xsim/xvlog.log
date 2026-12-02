@@ -1,0 +1,6 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/smkon/SMID_Cla_Adder/SMID_Cla_Adder.srcs/sources_1/new/cla_4bit.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module cla_4bit
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/smkon/SMID_Cla_Adder/SMID_Cla_Adder.srcs/sources_1/new/smid_adder_8bit.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module simd_adder_8bit
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/smkon/SMID_Cla_Adder/SMID_Cla_Adder.srcs/sim_1/new/tb_simd_adder.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tb_simd_adder

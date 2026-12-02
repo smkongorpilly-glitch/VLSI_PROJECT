@@ -1,0 +1,8 @@
+* SPICE3 file created from project_inverter.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 a_3_n42# a_n5_n29# vdd w_n11_n19# pfet w=8 l=2
++  ad=56 pd=30 as=48 ps=28
+M1001 a_3_n42# a_n5_n29# gnd Gnd nfet w=4 l=2
++  ad=28 pd=22 as=28 ps=22

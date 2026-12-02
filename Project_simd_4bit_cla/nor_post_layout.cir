@@ -1,0 +1,59 @@
+.title nor_post_layout
+* Post-layout NGSPICE netlist extracted from Magic: project_nor.spice
+* Node mapping: a -> a, b -> b, a_n9_n63# -> y, a_n9_n10# -> n1, w_n30_n18# -> vdd, Gnd -> gnd
+
+.include TSMC_180nm.txt
+
+.option scale=0.09u
+
+.param SUPPLY=1.8
+
+.global gnd vdd
+
+Vdd vdd gnd {SUPPLY}
+VinA a gnd PULSE(0 1.8 20n 100p 100p 20n 40n)
+VinB b gnd PULSE(0 1.8 40n 100p 100p 40n 80n)
+
+* Extracted MOSFETs and parasitic capacitance from project_nor.spice
+M1000 y a gnd gnd CMOSN W=4 L=2
++ AD=80 PD=48 AS=120 PS=76
+
+M1001 y b n1 vdd CMOSP W=16 L=2
++ AD=176 PD=54 AS=320 PS=72
+
+M1002 n1 a vdd vdd CMOSP W=16 L=2
++ AD=0 PD=0 AS=176 PS=54
+
+M1003 gnd b y gnd CMOSN W=4 L=2
++ AD=0 PD=0 AS=0 PS=0
+
+C0 vdd gnd 2.17f
+
+CL y gnd 10f
+
+.control
+set hcopypscolor = 1
+set color0=white
+set color1=black
+
+tran 10p 160n
+
+let pwr = -v(vdd)*i(Vdd)
+
+meas tran VOH MAX v(y) FROM=1n TO=160n
+meas tran VOL MIN v(y) FROM=1n TO=160n
+
+meas tran TR TRIG v(y) VAL=0.18 RISE=1 TARG v(y) VAL=1.62 RISE=1
+meas tran TF TRIG v(y) VAL=1.62 FALL=1 TARG v(y) VAL=0.18 FALL=1
+
+meas tran TPHL TRIG v(a) VAL=0.9 RISE=1 TARG v(y) VAL=0.9 FALL=1
+meas tran TPLH TRIG v(b) VAL=0.9 FALL=1 TARG v(y) VAL=0.9 RISE=1
+
+meas tran PAVG AVG pwr FROM=1n TO=160n
+meas tran PMAX MAX pwr FROM=1n TO=160n
+
+plot v(a) v(b) v(y)
+plot pwr
+
+.endc
+.end

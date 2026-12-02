@@ -1,0 +1,4 @@
+.subckt INV_LOAD_SCALED A Y vdd gnd
+MN Y A gnd gnd CMOSN W=10 L=2 AD=50 PD=30 AS=50 PS=30
+MP Y A vdd vdd CMOSP W=20 L=2 AD=100 PD=50 AS=100 PS=50
+.ends INV_LOAD_SCALED

@@ -1,0 +1,64 @@
+.title and_gate
+.include TSMC_180nm.txt
+
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param width_N={10*LAMBDA}
+.param width_P={20*LAMBDA}
+
+.global gnd vdd
+
+Vdd vdd 0 {SUPPLY}
+VinA a 0 PULSE(0 1.8 0 100p 100p 20n 40n)
+VinB b 0 PULSE(0 1.8 10n 100p 100p 40n 80n)
+
+M1 nand_out a n1 gnd CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+
+M2 n1 b gnd gnd CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+
+M3 nand_out a vdd vdd CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+
+M4 nand_out b vdd vdd CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+
+M5 y nand_out gnd gnd CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+
+M6 y nand_out vdd vdd CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+
+Cload y 0 10f
+
+.control
+tran 10p 160n
+
+plot v(a) v(b) v(nand_out) v(y)
+
+meas tran VOH AVG v(y) FROM=12n TO=18n
+meas tran VOL AVG v(y) FROM=25n TO=35n
+
+meas tran TR
++ TRIG v(y) VAL=0.18 RISE=1
++ TARG v(y) VAL=1.62 RISE=1
+
+meas tran TF
++ TRIG v(y) VAL=1.62 FALL=1
++ TARG v(y) VAL=0.18 FALL=1
+
+meas tran TPHL
++ TRIG v(a) VAL=0.9 FALL=1
++ TARG v(y) VAL=0.9 FALL=1
+
+meas tran TPLH
++ TRIG v(b) VAL=0.9 RISE=1
++ TARG v(y) VAL=0.9 RISE=1
+
+let power=-v(vdd)*i(Vdd)
+meas tran PAVG AVG power FROM=0 TO=160n
+meas tran PMAX MAX power FROM=0 TO=160n
+
+.endc
+.end

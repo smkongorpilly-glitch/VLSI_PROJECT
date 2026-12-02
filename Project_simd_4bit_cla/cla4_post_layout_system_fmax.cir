@@ -1,0 +1,121 @@
+.title cla4_post_layout_system_fmax
+* Complete Clocked Post-Layout 4-bit CLA System (Part-I Fig. 1(i), Q10 & Q11)
+* Architecture:
+*   9x Post-Layout Input DFFs (DFF_PL from project_d_flipflop.ext)
+*   1x Post-Layout 4-bit CLA Core (CLA4_PL from cla_4_bit.spice)
+*   5x Post-Layout Output DFFs (DFF_PL)
+*   5x Standard 20lambda/10lambda Inverter Output Loads
+*
+* Operating at post-layout system fmax (full PG + CLA + Sum critical path):
+*   t_cq,max = 209.93 ps, t_pd,max(full comb) = 1305.28 ps, t_setup = 154.6 ps
+*   T_min = 209.93 + 1305.28 + 154.6 = 1669.8 ps -> TCLK = 1.68 ns (fmax = 595.2 MHz)
+*
+* Separate 1.8V supplies (VDD_CLA and VDD_DFF) measure CLA-only and Total System power simultaneously.
+* Vector sequence (same 8 vectors as pre-layout cla4_system.cir, captured at rising edges 1..9):
+*   Cyc 1 (input latched at edge 1): A=0000(0),  B=0000(0),  Cin=0 -> Sum=0000(0),  Cout=0 (output at edge 2)
+*   Cyc 2 (input latched at edge 2): A=1111(15), B=0000(0),  Cin=0 -> Sum=1111(15), Cout=0 (output at edge 3)
+*   Cyc 3 (input latched at edge 3): A=1111(15), B=0000(0),  Cin=1 -> Sum=0000(0),  Cout=1 (output at edge 4) [Q9 critical]
+*   Cyc 4 (input latched at edge 4): A=1111(15), B=0000(0),  Cin=0 -> Sum=1111(15), Cout=0 (output at edge 5)
+*   Cyc 5 (input latched at edge 5): A=1010(10), B=0101(5),  Cin=0 -> Sum=1111(15), Cout=0 (output at edge 6)
+*   Cyc 6 (input latched at edge 6): A=1111(15), B=0001(1),  Cin=0 -> Sum=0000(0),  Cout=1 (output at edge 7)
+*   Cyc 7 (input latched at edge 7): A=0110(6),  B=0101(5),  Cin=1 -> Sum=1100(12), Cout=0 (output at edge 8)
+*   Cyc 8 (input latched at edge 8): A=1111(15), B=1111(15), Cin=1 -> Sum=1111(15), Cout=1 (output at edge 9)
+
+.include TSMC_180nm.txt
+.include dff_post_layout.sp
+.include cla4_post_layout.sp
+
+.option scale=0.09u
+
+.param SUPPLY=1.8
+.param TCLK=1.68n
+
+.global gnd
+
+.subckt INV_LOAD_SCALED A Y vdd gnd
+MN Y A gnd gnd CMOSN W=10 L=2 AD=50 PD=30 AS=50 PS=30
+MP Y A vdd vdd CMOSP W=20 L=2 AD=100 PD=50 AS=100 PS=50
+.ends INV_LOAD_SCALED
+
+VDD_CLA vdd_cla gnd {SUPPLY}
+VDD_DFF vdd_dff gnd {SUPPLY}
+
+VCLK CLK gnd PULSE(0 1.8 {0.5*TCLK} 50p 50p {0.5*TCLK-50p} {TCLK})
+
+VA0  A0_in  gnd PWL(0 0 {1.0*TCLK} 0 {1.0*TCLK+50p} 1.8 {4.0*TCLK} 1.8 {4.0*TCLK+50p} 0   {5.0*TCLK} 0   {5.0*TCLK+50p} 1.8 {6.0*TCLK} 1.8 {6.0*TCLK+50p} 0   {7.0*TCLK} 0   {7.0*TCLK+50p} 1.8 {10*TCLK} 1.8)
+VA1  A1_in  gnd PWL(0 0 {1.0*TCLK} 0 {1.0*TCLK+50p} 1.8 {10*TCLK} 1.8)
+VA2  A2_in  gnd PWL(0 0 {1.0*TCLK} 0 {1.0*TCLK+50p} 1.8 {4.0*TCLK} 1.8 {4.0*TCLK+50p} 0   {5.0*TCLK} 0   {5.0*TCLK+50p} 1.8 {10*TCLK} 1.8)
+VA3  A3_in  gnd PWL(0 0 {1.0*TCLK} 0 {1.0*TCLK+50p} 1.8 {6.0*TCLK} 1.8 {6.0*TCLK+50p} 0   {7.0*TCLK} 0   {7.0*TCLK+50p} 1.8 {10*TCLK} 1.8)
+
+VB0  B0_in  gnd PWL(0 0 {4.0*TCLK} 0 {4.0*TCLK+50p} 1.8 {10*TCLK} 1.8)
+VB1  B1_in  gnd PWL(0 0 {7.0*TCLK} 0 {7.0*TCLK+50p} 1.8 {10*TCLK} 1.8)
+VB2  B2_in  gnd PWL(0 0 {4.0*TCLK} 0 {4.0*TCLK+50p} 1.8 {5.0*TCLK} 1.8 {5.0*TCLK+50p} 0   {6.0*TCLK} 0   {6.0*TCLK+50p} 1.8 {10*TCLK} 1.8)
+VB3  B3_in  gnd PWL(0 0 {7.0*TCLK} 0 {7.0*TCLK+50p} 1.8 {10*TCLK} 1.8)
+
+VCin Cin_in gnd PWL(0 0 {2.0*TCLK} 0 {2.0*TCLK+50p} 1.8 {3.0*TCLK} 1.8 {3.0*TCLK+50p} 0   {6.0*TCLK} 0   {6.0*TCLK+50p} 1.8 {10*TCLK} 1.8)
+
+* --- Input Registers (Post-Layout DFF_PL) ---
+XDA0  A0_in  CLK A0  A0b  vdd_dff gnd DFF_PL
+XDA1  A1_in  CLK A1  A1b  vdd_dff gnd DFF_PL
+XDA2  A2_in  CLK A2  A2b  vdd_dff gnd DFF_PL
+XDA3  A3_in  CLK A3  A3b  vdd_dff gnd DFF_PL
+XDB0  B0_in  CLK B0  B0b  vdd_dff gnd DFF_PL
+XDB1  B1_in  CLK B1  B1b  vdd_dff gnd DFF_PL
+XDB2  B2_in  CLK B2  B2b  vdd_dff gnd DFF_PL
+XDB3  B3_in  CLK B3  B3b  vdd_dff gnd DFF_PL
+XDCin Cin_in CLK Cin Cinb vdd_dff gnd DFF_PL
+
+* --- 4-bit CLA Core (Post-Layout CLA4_PL) ---
+XCLA A0 A1 A2 A3 B0 B1 B2 B3 Cin S0_comb S1_comb S2_comb S3_comb Cout_comb vdd_cla gnd CLA4_PL
+
+* --- Output Registers (Post-Layout DFF_PL) ---
+XDS0 S0_comb   CLK S0   S0b   vdd_dff gnd DFF_PL
+XDS1 S1_comb   CLK S1   S1b   vdd_dff gnd DFF_PL
+XDS2 S2_comb   CLK S2   S2b   vdd_dff gnd DFF_PL
+XDS3 S3_comb   CLK S3   S3b   vdd_dff gnd DFF_PL
+XDC4 Cout_comb CLK Cout Coutb vdd_dff gnd DFF_PL
+
+* --- Standard 20lambda/10lambda Inverter Loads ---
+XLS0 S0   S0_ld   vdd_cla gnd INV_LOAD_SCALED
+XLS1 S1   S1_ld   vdd_cla gnd INV_LOAD_SCALED
+XLS2 S2   S2_ld   vdd_cla gnd INV_LOAD_SCALED
+XLS3 S3   S3_ld   vdd_cla gnd INV_LOAD_SCALED
+XLC4 Cout Cout_ld vdd_cla gnd INV_LOAD_SCALED
+
+.control
+set hcopypscolor = 1
+set color0=white
+set color1=black
+
+tran 5p 16.8n
+
+* Sample registered outputs at end of each clock cycle (t = idx * 1.68n)
+foreach idx 2 3 4 5 6 7 8 9
+  let ts = $idx * 1.68n
+  meas tran s0_$idx   FIND v(S0)   AT=$&ts
+  meas tran s1_$idx   FIND v(S1)   AT=$&ts
+  meas tran s2_$idx   FIND v(S2)   AT=$&ts
+  meas tran s3_$idx   FIND v(S3)   AT=$&ts
+  meas tran cout_$idx FIND v(Cout) AT=$&ts
+end
+
+let pwr_cla = -v(vdd_cla)*i(VDD_CLA)
+let pwr_dff = -v(vdd_dff)*i(VDD_DFF)
+let pwr_tot = pwr_cla + pwr_dff
+
+* Average power over 8 active clock cycles (1.68n to 15.12n)
+meas tran PAVG_CLA AVG pwr_cla FROM=1.68n TO=15.12n
+meas tran PAVG_DFF AVG pwr_dff FROM=1.68n TO=15.12n
+meas tran PAVG_TOT AVG pwr_tot FROM=1.68n TO=15.12n
+meas tran PMAX_TOT MAX pwr_tot FROM=1.68n TO=15.12n
+meas tran ETOT_CLA INTEG pwr_cla FROM=1.68n TO=15.12n
+meas tran ETOT_SYS INTEG pwr_tot FROM=1.68n TO=15.12n
+
+let pdp_cla_full = PAVG_CLA * 1305.28p
+let pdp_sys_full = PAVG_TOT * 1305.28p
+print PAVG_CLA PAVG_DFF PAVG_TOT pdp_cla_full pdp_sys_full
+
+plot v(CLK)+10 v(S0)+8 v(S1)+6 v(S2)+4 v(S3)+2 v(Cout)
+plot pwr_tot pwr_cla
+.endc
+.end

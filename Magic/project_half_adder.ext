@@ -1,0 +1,36 @@
+timestamp 1796145270
+version 8.3
+tech scmos
+style TSMC0.18um(tsmc18)from:t11b
+scale 1000 1 9
+resistclasses 6700 7500 929000 929000 1 7700 7700 80 80 80 70 70 40
+use project_and project_and_0 1 0 90 0 1 -96
+use xor_gate xor_gate_0 1 0 12 0 1 57
+node "m1_117_n80#" 0 83.1708 117 -80 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 92 54 0 0 0 0 0 0 0 0 0 0
+node "m1_53_25#" 0 90.8988 53 25 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 12 14 12 14 0 0 0 0 0 0 0 0
+node "m1_21_25#" 0 90.8988 21 25 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 12 14 12 14 0 0 0 0 0 0 0 0
+node "m1_n10_25#" 4 1495.99 -10 25 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 110 64 465 276 0 0 0 0 0 0 0 0
+node "m1_84_33#" 0 90.8988 84 33 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 12 14 12 14 0 0 0 0 0 0 0 0
+node "m1_110_41#" 0 83.1708 110 41 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 92 54 0 0 0 0 0 0 0 0 0 0
+node "m1_43_41#" 0 90.8988 43 41 v1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 12 14 12 14 0 0 0 0 0 0 0 0
+node "m1_n28_n59#" 2 635.81 -28 -59 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 985 324 0 0 0 0 0 0 0 0 0 0
+cap "m1_n10_25#" "m1_n28_n59#" 85.1355
+cap "project_and_0/project_nand_0/b" "project_and_0/project_nand_0/f" 8.2476
+cap "project_and_0/project_nand_0/b" "project_and_0/project_nand_0/a" 6.472
+subcap "m1_n10_25#" -171.443
+cap "xor_gate_0/B" "xor_gate_0/a_0_n46#" -5.68434e-14
+cap "xor_gate_0/A" "xor_gate_0/a_0_n46#" 2.61
+cap "xor_gate_0/A" "xor_gate_0/a_20_n46#" 2.61
+cap "xor_gate_0/B" "xor_gate_0/a_0_n46#" 28.7846
+cap "xor_gate_0/Y" "xor_gate_0/a_0_n46#" 5.22
+cap "xor_gate_0/a_0_n46#" "xor_gate_0/a_20_n46#" 10.3095
+merge "xor_gate_0/B" "project_and_0/project_nand_0/b" -209.735 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -49 -48 -24 -28 0 0 0 0 0 0 0 0
+merge "project_and_0/project_nand_0/b" "m1_n10_25#"
+merge "m1_n10_25#" "m1_21_25#"
+merge "m1_21_25#" "m1_53_25#"
+merge "xor_gate_0/A" "project_and_0/project_nand_0/a" -101.229 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -27 -30 -8 -12 0 0 0 0 0 0 0 0
+merge "project_and_0/project_nand_0/a" "m1_n28_n59#"
+merge "m1_n28_n59#" "m1_43_41#"
+merge "xor_gate_0/Y" "m1_110_41#" -14.5512 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -8 -12 0 0 0 0 0 0 0 0 0 0
+merge "xor_gate_0/a_0_n46#" "m1_84_33#" -63.4836 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4 -10 -4 -10 0 0 0 0 0 0 0 0
+merge "project_and_0/inverter_0/out" "m1_117_n80#" -17.8188 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -12 -14 0 0 0 0 0 0 0 0 0 0

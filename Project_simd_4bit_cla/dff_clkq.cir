@@ -1,0 +1,60 @@
+
+.title DFF Post-Layout Clock-to-Q Delay
+
+* Technology model
+.include "TSMC_180nm.txt"
+.include "dff.sp"
+
+* Transistor sizing parameters
+.param width_N=4
+.param width_P=8
+.param LAMBDA=1
+
+.option scale=0.09u
+.param VDD_VAL=1.8
+
+* Supply
+VDD vdd gnd DC {VDD_VAL}
+
+* Input data held HIGH
+VD D gnd DC 1.8
+
+* Clock: first rising edge at 10 ns
+VCLK CLK gnd PULSE(0 1.8 10n 50p 50p 10n 20n)
+
+* D flip-flop
+XDFF D CLK Q QB vdd gnd DFF
+
+* Output load
+CLOAD Q gnd 5f
+CLOADB QB gnd 5f
+
+.control
+
+set noaskquit
+
+* Transient simulation
+tran 2p 25n
+
+* Clock-to-Q measurement
+* Q is expected to transition LOW-to-HIGH
+meas tran tclk_q TRIG v(CLK) VAL=0.9 RISE=1
++ TARG v(Q) VAL=0.9 RISE=1
+
+* Output voltage after clock edge
+meas tran q_final FIND v(Q) AT=12n
+
+* Complementary output
+meas tran qb_final FIND v(QB) AT=12n
+
+* Display results
+print tclk_q
+print q_final
+print qb_final
+
+* Plot waveforms
+plot v(CLK) v(D) v(Q) v(QB)
+
+.endc
+
+.end

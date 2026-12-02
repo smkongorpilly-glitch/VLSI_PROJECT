@@ -1,0 +1,662 @@
+* SPICE3 file created from cla_4_bit.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 sum_carry_block_0/a_174_0# sum_carry_block_0/a_136_56# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=6560 ps=3192
+M1001 sum_carry_block_0/a_494_n340# sum_carry_block_0/a_456_n340# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1002 sum_carry_block_0/a_392_n340# sum_carry_block_0/a_174_n340# sum_carry_block_0/a_392_n284# sum_carry_block_0/w_n6_n290# pfet w=20 l=2
++  ad=160 pd=56 as=280 ps=68
+M1003 sum_carry_block_0/a_19_n996# sum_carry_block_0/a_8_n624# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1004 sum_carry_block_0/a_494_n340# sum_carry_block_0/a_456_n340# vdd sum_carry_block_0/w_n6_n290# pfet w=20 l=2
++  ad=140 pd=54 as=14720 ps=5632
+M1005 gnd sum_carry_block_0/a_642_n1020# sum_carry_block_0/a_690_n1020# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=90 ps=38
+M1006 sum_carry_block_0/a_174_n1020# sum_carry_block_0/a_136_n1020# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1007 sum_carry_block_0/a_642_n1020# sum_carry_block_0/a_494_n340# vdd sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1008 vdd pg_block_0/P0 sum_carry_block_0/a_328_n624# sum_carry_block_0/w_n6_n630# pfet w=20 l=2
++  ad=0 pd=0 as=280 ps=68
+M1009 sum_carry_block_0/a_667_n964# pg_block_0/P3 vdd sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=160 pd=56 as=0 ps=0
+M1010 sum_carry_block_0/a_72_0# sum_carry_block_0/a_46_0# sum_carry_block_0/a_72_56# sum_carry_block_0/w_n6_50# pfet w=20 l=2
++  ad=160 pd=56 as=280 ps=68
+M1011 gnd sum_carry_block_0/a_211_n996# sum_carry_block_0/a_200_n1020# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=140 ps=48
+M1012 gnd sum_carry_block_0/a_83_n996# sum_carry_block_0/a_72_n1020# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=140 ps=48
+M1013 sum_carry_block_0/a_110_n1020# sum_carry_block_0/a_72_n1020# vdd sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1014 sum_carry_block_0/a_8_n680# pg_block_0/P3 gnd Gnd nfet w=10 l=2
++  ad=140 pd=48 as=0 ps=0
+M1015 sum_carry_block_0/a_19_n996# sum_carry_block_0/a_8_n624# vdd sum_carry_block_0/w_n6_n630# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1016 sum_carry_block_0/a_402_n1020# sum_carry_block_0/a_110_0# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1017 vdd pg_block_0/G0 sum_carry_block_0/a_136_56# sum_carry_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=280 ps=68
+M1018 gnd sum_carry_block_0/a_302_n340# sum_carry_block_0/a_456_n340# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=140 ps=48
+M1019 sum_carry_block_0/a_8_n624# pg_block_0/G2 sum_carry_block_0/a_8_n680# Gnd nfet w=10 l=2
++  ad=80 pd=36 as=0 ps=0
+M1020 sum_carry_block_0/a_328_0# sum_carry_block_0/a_174_0# sum_carry_block_0/a_328_56# sum_carry_block_0/w_n6_50# pfet w=20 l=2
++  ad=160 pd=56 as=280 ps=68
+M1021 sum_carry_block_0/a_456_n340# sum_carry_block_0/a_302_n340# sum_carry_block_0/a_456_n284# sum_carry_block_0/w_n6_n290# pfet w=20 l=2
++  ad=160 pd=56 as=280 ps=68
+M1022 sum_carry_block_0/a_238_n680# sum_carry_block_0/a_200_n624# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1023 sum_carry_block_0/a_8_n624# pg_block_0/P3 vdd sum_carry_block_0/w_n6_n630# pfet w=20 l=2
++  ad=280 pd=68 as=0 ps=0
+M1024 gnd pg_block_0/P3 sum_carry_block_0/a_616_n1020# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=70 ps=34
+M1025 vdd sum_carry_block_0/a_494_n340# sum_carry_block_0/a_690_n964# sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=0 pd=0 as=180 ps=58
+M1026 sum_carry_block_0/a_430_0# sum_carry_block_0/a_392_0# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1027 sum_carry_block_0/a_136_n340# sum_carry_block_0/a_110_n340# gnd Gnd nfet w=10 l=2
++  ad=140 pd=48 as=0 ps=0
+M1028 sum_carry_block_0/a_200_0# pg_block_0/P1 gnd Gnd nfet w=10 l=2
++  ad=140 pd=48 as=0 ps=0
+M1029 sum_carry_block_0/a_8_n1020# pg_block_0/G3 gnd Gnd nfet w=10 l=2
++  ad=140 pd=48 as=0 ps=0
+M1030 sum_carry_block_0/a_174_n1020# sum_carry_block_0/a_136_n1020# vdd sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1031 sum_carry_block_0/a_200_n680# sum_carry_block_0/a_110_n680# gnd Gnd nfet w=10 l=2
++  ad=140 pd=48 as=0 ps=0
+M1032 sum_carry_block_0/a_136_n284# sum_carry_block_0/a_110_n340# vdd sum_carry_block_0/w_n6_n290# pfet w=20 l=2
++  ad=280 pd=68 as=0 ps=0
+M1033 vdd pg_block_0/G2 sum_carry_block_0/a_8_n624# sum_carry_block_0/w_n6_n630# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1034 sum_carry_block_0/a_72_n1020# sum_carry_block_0/a_83_n996# sum_carry_block_0/a_72_n964# sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=160 pd=56 as=280 ps=68
+M1035 sum_carry_block_0/a_238_n680# sum_carry_block_0/a_200_n624# vdd sum_carry_block_0/w_n6_n630# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1036 sum_carry_block_0/S3 sum_carry_block_0/a_494_n340# sum_carry_block_0/a_667_n1020# Gnd nfet w=10 l=2
++  ad=110 pd=42 as=80 ps=36
+M1037 sum_carry_block_0/a_402_n1020# sum_carry_block_0/a_110_0# vdd sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1038 vdd pg_block_0/P2 sum_carry_block_0/a_496_n1020# sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=0 pd=0 as=140 ps=54
+M1039 sum_carry_block_0/a_427_n964# pg_block_0/P1 vdd sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=160 pd=56 as=0 ps=0
+M1040 sum_carry_block_0/a_200_n624# pg_block_0/P1 sum_carry_block_0/a_200_n680# Gnd nfet w=10 l=2
++  ad=80 pd=36 as=0 ps=0
+M1041 sum_carry_block_0/a_110_n1020# sum_carry_block_0/a_72_n1020# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1042 sum_carry_block_0/a_72_n964# sum_carry_block_0/a_46_n1020# vdd sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1043 sum_carry_block_0/a_200_n624# sum_carry_block_0/a_110_n680# vdd sum_carry_block_0/w_n6_n630# pfet w=20 l=2
++  ad=280 pd=68 as=0 ps=0
+M1044 sum_carry_block_0/a_136_0# pg_block_0/P1 gnd Gnd nfet w=10 l=2
++  ad=140 pd=48 as=0 ps=0
+M1045 gnd sum_carry_block_0/a_522_n1020# sum_carry_block_0/a_570_n1020# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=90 ps=38
+M1046 sum_carry_block_0/a_366_n340# sum_carry_block_0/a_328_n340# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1047 sum_carry_block_0/a_570_n964# sum_carry_block_0/a_496_n1020# sum_carry_block_0/S2 sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=180 pd=58 as=220 ps=62
+M1048 sum_carry_block_0/a_136_n1020# sum_carry_block_0/a_147_n996# sum_carry_block_0/a_136_n964# sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=160 pd=56 as=280 ps=68
+M1049 sum_carry_block_0/a_72_56# pg_block_0/G0 vdd sum_carry_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1050 sum_carry_block_0/a_366_0# sum_carry_block_0/a_328_0# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1051 sum_carry_block_0/a_366_n340# sum_carry_block_0/a_328_n340# vdd sum_carry_block_0/w_n6_n290# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1052 vdd pg_block_0/P1 sum_carry_block_0/a_200_n624# sum_carry_block_0/w_n6_n630# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1053 vdd sum_carry_block_0/a_110_0# sum_carry_block_0/a_450_n964# sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=0 pd=0 as=180 ps=58
+M1054 sum_carry_block_0/a_328_n680# sum_carry_block_0/a_238_n680# gnd Gnd nfet w=10 l=2
++  ad=140 pd=48 as=0 ps=0
+M1055 sum_carry_block_0/a_667_n1020# pg_block_0/P3 gnd Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1056 gnd sum_carry_block_0/a_46_n340# sum_carry_block_0/a_328_n340# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=140 ps=48
+M1057 sum_carry_block_0/a_136_56# pg_block_0/P1 vdd sum_carry_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1058 sum_carry_block_0/a_302_0# sum_carry_block_0/a_264_56# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1059 sum_carry_block_0/a_328_n340# sum_carry_block_0/a_46_n340# sum_carry_block_0/a_328_n284# sum_carry_block_0/w_n6_n290# pfet w=20 l=2
++  ad=160 pd=56 as=280 ps=68
+M1060 sum_carry_block_0/a_328_n624# sum_carry_block_0/a_238_n680# vdd sum_carry_block_0/w_n6_n630# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1061 gnd pg_block_0/P2 sum_carry_block_0/a_496_n1020# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=70 ps=34
+M1062 sum_carry_block_0/a_328_56# pg_block_0/G1 vdd sum_carry_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1063 sum_carry_block_0/a_110_n680# sum_carry_block_0/a_72_n624# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1064 sum_carry_block_0/a_46_n340# sum_carry_block_0/a_8_n284# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1065 sum_carry_block_0/a_690_n1020# sum_carry_block_0/a_616_n1020# sum_carry_block_0/S3 Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1066 sum_carry_block_0/a_392_n680# sum_carry_block_0/a_366_n680# gnd Gnd nfet w=10 l=2
++  ad=140 pd=48 as=0 ps=0
+M1067 sum_carry_block_0/a_46_n340# sum_carry_block_0/a_8_n284# vdd sum_carry_block_0/w_n6_n290# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1068 sum_carry_block_0/a_238_0# sum_carry_block_0/a_200_56# vdd sum_carry_block_0/w_n6_50# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1069 sum_carry_block_0/S2 sum_carry_block_0/a_522_n1020# sum_carry_block_0/a_547_n964# sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=0 pd=0 as=160 ps=56
+M1070 sum_carry_block_0/a_8_56# pg_block_0/P0 vdd sum_carry_block_0/w_n6_50# pfet w=20 l=2
++  ad=280 pd=68 as=0 ps=0
+M1071 sum_carry_block_0/a_456_n340# sum_carry_block_0/a_430_n340# gnd Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1072 sum_carry_block_0/S2 sum_carry_block_0/a_430_0# sum_carry_block_0/a_547_n1020# Gnd nfet w=10 l=2
++  ad=110 pd=42 as=80 ps=36
+M1073 sum_carry_block_0/a_200_n1020# sum_carry_block_0/a_174_n1020# gnd Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1074 sum_carry_block_0/a_430_0# sum_carry_block_0/a_392_0# vdd sum_carry_block_0/w_n6_50# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1075 sum_carry_block_0/a_8_n340# pg_block_0/P2 gnd Gnd nfet w=10 l=2
++  ad=140 pd=48 as=0 ps=0
+M1076 sum_carry_block_0/a_282_n1020# Cin gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1077 sum_carry_block_0/Cout sum_carry_block_0/a_200_n1020# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1078 sum_carry_block_0/a_330_n964# sum_carry_block_0/a_256_n1020# sum_carry_block_0/S0 sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=180 pd=58 as=220 ps=62
+M1079 sum_carry_block_0/a_456_n284# sum_carry_block_0/a_430_n340# vdd sum_carry_block_0/w_n6_n290# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1080 sum_carry_block_0/a_110_n680# sum_carry_block_0/a_72_n624# vdd sum_carry_block_0/w_n6_n630# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1081 sum_carry_block_0/a_8_n284# pg_block_0/P2 vdd sum_carry_block_0/w_n6_n290# pfet w=20 l=2
++  ad=280 pd=68 as=0 ps=0
+M1082 sum_carry_block_0/a_282_n1020# Cin vdd sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1083 vdd pg_block_0/P1 sum_carry_block_0/a_376_n1020# sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=0 pd=0 as=140 ps=54
+M1084 sum_carry_block_0/a_392_n624# sum_carry_block_0/a_366_n680# vdd sum_carry_block_0/w_n6_n630# pfet w=20 l=2
++  ad=280 pd=68 as=0 ps=0
+M1085 sum_carry_block_0/a_83_n996# sum_carry_block_0/a_136_n624# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1086 sum_carry_block_0/a_8_n284# pg_block_0/G1 sum_carry_block_0/a_8_n340# Gnd nfet w=10 l=2
++  ad=80 pd=36 as=0 ps=0
+M1087 gnd sum_carry_block_0/a_402_n1020# sum_carry_block_0/a_450_n1020# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=90 ps=38
+M1088 sum_carry_block_0/a_72_n624# pg_block_0/P2 sum_carry_block_0/a_72_n680# Gnd nfet w=10 l=2
++  ad=80 pd=36 as=140 ps=48
+M1089 vdd pg_block_0/G1 sum_carry_block_0/a_8_n284# sum_carry_block_0/w_n6_n290# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1090 sum_carry_block_0/a_238_n340# sum_carry_block_0/a_200_n284# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1091 sum_carry_block_0/a_328_0# pg_block_0/G1 gnd Gnd nfet w=10 l=2
++  ad=140 pd=48 as=0 ps=0
+M1092 sum_carry_block_0/a_392_56# sum_carry_block_0/a_366_0# vdd sum_carry_block_0/w_n6_50# pfet w=20 l=2
++  ad=280 pd=68 as=0 ps=0
+M1093 sum_carry_block_0/a_238_n340# sum_carry_block_0/a_200_n284# vdd sum_carry_block_0/w_n6_n290# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1094 sum_carry_block_0/a_547_n1020# pg_block_0/P2 gnd Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1095 sum_carry_block_0/a_200_n340# sum_carry_block_0/a_110_n340# gnd Gnd nfet w=10 l=2
++  ad=140 pd=48 as=0 ps=0
+M1096 sum_carry_block_0/a_72_n680# pg_block_0/P3 gnd Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1097 sum_carry_block_0/a_83_n996# sum_carry_block_0/a_136_n624# vdd sum_carry_block_0/w_n6_n630# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1098 sum_carry_block_0/a_200_56# pg_block_0/P1 vdd sum_carry_block_0/w_n6_50# pfet w=20 l=2
++  ad=280 pd=68 as=0 ps=0
+M1099 sum_carry_block_0/a_200_n284# sum_carry_block_0/a_110_n340# vdd sum_carry_block_0/w_n6_n290# pfet w=20 l=2
++  ad=280 pd=68 as=0 ps=0
+M1100 vdd pg_block_0/P2 sum_carry_block_0/a_72_n624# sum_carry_block_0/w_n6_n630# pfet w=20 l=2
++  ad=0 pd=0 as=280 ps=68
+M1101 sum_carry_block_0/a_136_n624# pg_block_0/G1 sum_carry_block_0/a_136_n680# Gnd nfet w=10 l=2
++  ad=80 pd=36 as=140 ps=48
+M1102 sum_carry_block_0/a_136_n964# sum_carry_block_0/a_110_n1020# vdd sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1103 vdd pg_block_0/P0 sum_carry_block_0/a_200_56# sum_carry_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1104 sum_carry_block_0/S0 sum_carry_block_0/a_282_n1020# sum_carry_block_0/a_307_n964# sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=0 pd=0 as=160 ps=56
+M1105 sum_carry_block_0/a_264_56# Cin sum_carry_block_0/a_264_0# Gnd nfet w=10 l=2
++  ad=80 pd=36 as=140 ps=48
+M1106 sum_carry_block_0/a_200_n284# pg_block_0/P0 sum_carry_block_0/a_200_n340# Gnd nfet w=10 l=2
++  ad=80 pd=36 as=0 ps=0
+M1107 sum_carry_block_0/a_264_n624# pg_block_0/G0 sum_carry_block_0/a_264_n680# Gnd nfet w=10 l=2
++  ad=80 pd=36 as=140 ps=48
+M1108 sum_carry_block_0/a_392_0# sum_carry_block_0/a_302_0# sum_carry_block_0/a_392_56# sum_carry_block_0/w_n6_50# pfet w=20 l=2
++  ad=160 pd=56 as=0 ps=0
+M1109 sum_carry_block_0/a_110_0# sum_carry_block_0/a_72_0# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1110 vdd pg_block_0/P0 sum_carry_block_0/a_200_n284# sum_carry_block_0/w_n6_n290# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1111 sum_carry_block_0/a_72_n624# pg_block_0/P3 vdd sum_carry_block_0/w_n6_n630# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1112 sum_carry_block_0/a_147_n996# sum_carry_block_0/a_264_n624# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1113 sum_carry_block_0/a_570_n1020# sum_carry_block_0/a_496_n1020# sum_carry_block_0/S2 Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1114 sum_carry_block_0/a_264_0# sum_carry_block_0/a_238_0# gnd Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1115 gnd sum_carry_block_0/a_46_0# sum_carry_block_0/a_72_0# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=140 ps=48
+M1116 vdd pg_block_0/G1 sum_carry_block_0/a_136_n624# sum_carry_block_0/w_n6_n630# pfet w=20 l=2
++  ad=0 pd=0 as=280 ps=68
+M1117 gnd sum_carry_block_0/a_19_n996# sum_carry_block_0/a_8_n1020# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1118 sum_carry_block_0/a_211_n996# sum_carry_block_0/a_392_n624# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1119 sum_carry_block_0/a_264_n680# sum_carry_block_0/a_238_n680# gnd Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1120 sum_carry_block_0/a_8_0# pg_block_0/P0 gnd Gnd nfet w=10 l=2
++  ad=140 pd=48 as=0 ps=0
+M1121 sum_carry_block_0/S1 sum_carry_block_0/a_110_0# sum_carry_block_0/a_427_n1020# Gnd nfet w=10 l=2
++  ad=110 pd=42 as=80 ps=36
+M1122 sum_carry_block_0/a_328_n340# pg_block_0/G2 gnd Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1123 vdd pg_block_0/G0 sum_carry_block_0/a_264_n624# sum_carry_block_0/w_n6_n630# pfet w=20 l=2
++  ad=0 pd=0 as=280 ps=68
+M1124 sum_carry_block_0/a_522_n1020# sum_carry_block_0/a_430_0# vdd sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1125 sum_carry_block_0/a_200_56# pg_block_0/P0 sum_carry_block_0/a_200_0# Gnd nfet w=10 l=2
++  ad=80 pd=36 as=0 ps=0
+M1126 sum_carry_block_0/a_147_n996# sum_carry_block_0/a_264_n624# vdd sum_carry_block_0/w_n6_n630# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1127 sum_carry_block_0/a_72_n1020# sum_carry_block_0/a_46_n1020# gnd Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1128 vdd pg_block_0/P3 sum_carry_block_0/a_616_n1020# sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=0 pd=0 as=140 ps=54
+M1129 sum_carry_block_0/a_72_0# pg_block_0/G0 gnd Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1130 sum_carry_block_0/a_328_n284# pg_block_0/G2 vdd sum_carry_block_0/w_n6_n290# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1131 sum_carry_block_0/a_547_n964# pg_block_0/P2 vdd sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1132 sum_carry_block_0/a_264_n624# sum_carry_block_0/a_238_n680# vdd sum_carry_block_0/w_n6_n630# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1133 gnd pg_block_0/P1 sum_carry_block_0/a_376_n1020# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=70 ps=34
+M1134 gnd sum_carry_block_0/a_282_n1020# sum_carry_block_0/a_330_n1020# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=90 ps=38
+M1135 sum_carry_block_0/a_211_n996# sum_carry_block_0/a_392_n624# vdd sum_carry_block_0/w_n6_n630# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1136 sum_carry_block_0/a_8_56# Cin sum_carry_block_0/a_8_0# Gnd nfet w=10 l=2
++  ad=80 pd=36 as=0 ps=0
+M1137 sum_carry_block_0/a_690_n964# sum_carry_block_0/a_616_n1020# sum_carry_block_0/S3 sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=0 pd=0 as=220 ps=62
+M1138 sum_carry_block_0/a_392_n624# Cin sum_carry_block_0/a_392_n680# Gnd nfet w=10 l=2
++  ad=80 pd=36 as=0 ps=0
+M1139 sum_carry_block_0/a_642_n1020# sum_carry_block_0/a_494_n340# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1140 sum_carry_block_0/a_110_n340# sum_carry_block_0/a_72_n284# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1141 sum_carry_block_0/a_427_n1020# pg_block_0/P1 gnd Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1142 sum_carry_block_0/a_110_n340# sum_carry_block_0/a_72_n284# vdd sum_carry_block_0/w_n6_n290# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1143 gnd sum_carry_block_0/a_147_n996# sum_carry_block_0/a_136_n1020# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=140 ps=48
+M1144 vdd sum_carry_block_0/a_430_0# sum_carry_block_0/a_570_n964# sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1145 sum_carry_block_0/a_392_n340# sum_carry_block_0/a_366_n340# gnd Gnd nfet w=10 l=2
++  ad=140 pd=48 as=0 ps=0
+M1146 vdd Cin sum_carry_block_0/a_264_56# sum_carry_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=280 ps=68
+M1147 sum_carry_block_0/a_392_n284# sum_carry_block_0/a_366_n340# vdd sum_carry_block_0/w_n6_n290# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1148 sum_carry_block_0/a_136_56# pg_block_0/G0 sum_carry_block_0/a_136_0# Gnd nfet w=10 l=2
++  ad=80 pd=36 as=0 ps=0
+M1149 vdd Cin sum_carry_block_0/a_392_n624# sum_carry_block_0/w_n6_n630# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1150 sum_carry_block_0/a_46_0# sum_carry_block_0/a_8_56# vdd sum_carry_block_0/w_n6_50# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1151 sum_carry_block_0/a_46_n1020# sum_carry_block_0/a_8_n1020# vdd sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1152 sum_carry_block_0/a_174_n340# sum_carry_block_0/a_136_n284# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1153 sum_carry_block_0/a_450_n1020# sum_carry_block_0/a_376_n1020# sum_carry_block_0/S1 Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1154 sum_carry_block_0/a_302_0# sum_carry_block_0/a_264_56# vdd sum_carry_block_0/w_n6_50# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1155 sum_carry_block_0/a_307_n964# pg_block_0/P0 vdd sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1156 sum_carry_block_0/a_8_n964# pg_block_0/G3 vdd sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=280 pd=68 as=0 ps=0
+M1157 sum_carry_block_0/a_174_n340# sum_carry_block_0/a_136_n284# vdd sum_carry_block_0/w_n6_n290# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1158 sum_carry_block_0/a_72_n284# pg_block_0/P1 sum_carry_block_0/a_72_n340# Gnd nfet w=10 l=2
++  ad=80 pd=36 as=140 ps=48
+M1159 sum_carry_block_0/a_110_0# sum_carry_block_0/a_72_0# vdd sum_carry_block_0/w_n6_50# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1160 vdd pg_block_0/P1 sum_carry_block_0/a_72_n284# sum_carry_block_0/w_n6_n290# pfet w=20 l=2
++  ad=0 pd=0 as=280 ps=68
+M1161 sum_carry_block_0/S0 Cin sum_carry_block_0/a_307_n1020# Gnd nfet w=10 l=2
++  ad=110 pd=42 as=80 ps=36
+M1162 sum_carry_block_0/S3 sum_carry_block_0/a_642_n1020# sum_carry_block_0/a_667_n964# sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1163 sum_carry_block_0/a_136_n680# sum_carry_block_0/a_110_n680# gnd Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1164 sum_carry_block_0/a_450_n964# sum_carry_block_0/a_376_n1020# sum_carry_block_0/S1 sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=0 pd=0 as=220 ps=62
+M1165 sum_carry_block_0/a_72_n340# pg_block_0/P2 gnd Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1166 sum_carry_block_0/a_8_n1020# sum_carry_block_0/a_19_n996# sum_carry_block_0/a_8_n964# sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=160 pd=56 as=0 ps=0
+M1167 sum_carry_block_0/a_72_n284# pg_block_0/P2 vdd sum_carry_block_0/w_n6_n290# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1168 sum_carry_block_0/Cout sum_carry_block_0/a_200_n1020# vdd sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1169 gnd sum_carry_block_0/a_302_0# sum_carry_block_0/a_392_0# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=140 ps=48
+M1170 gnd pg_block_0/P0 sum_carry_block_0/a_256_n1020# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=70 ps=34
+M1171 vdd Cin sum_carry_block_0/a_330_n964# sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1172 sum_carry_block_0/a_136_n284# pg_block_0/G0 sum_carry_block_0/a_136_n340# Gnd nfet w=10 l=2
++  ad=80 pd=36 as=0 ps=0
+M1173 vdd pg_block_0/G0 sum_carry_block_0/a_136_n284# sum_carry_block_0/w_n6_n290# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1174 sum_carry_block_0/a_136_n624# sum_carry_block_0/a_110_n680# vdd sum_carry_block_0/w_n6_n630# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1175 sum_carry_block_0/a_200_n964# sum_carry_block_0/a_174_n1020# vdd sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=280 pd=68 as=0 ps=0
+M1176 vdd Cin sum_carry_block_0/a_8_56# sum_carry_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1177 sum_carry_block_0/a_522_n1020# sum_carry_block_0/a_430_0# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1178 sum_carry_block_0/a_264_n284# Cin sum_carry_block_0/a_264_n340# Gnd nfet w=10 l=2
++  ad=80 pd=36 as=140 ps=48
+M1179 sum_carry_block_0/a_302_n340# sum_carry_block_0/a_264_n284# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1180 sum_carry_block_0/a_307_n1020# pg_block_0/P0 gnd Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1181 sum_carry_block_0/a_238_0# sum_carry_block_0/a_200_56# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1182 sum_carry_block_0/a_366_n680# sum_carry_block_0/a_328_n624# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1183 sum_carry_block_0/a_264_56# sum_carry_block_0/a_238_0# vdd sum_carry_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1184 vdd Cin sum_carry_block_0/a_264_n284# sum_carry_block_0/w_n6_n290# pfet w=20 l=2
++  ad=0 pd=0 as=280 ps=68
+M1185 sum_carry_block_0/a_302_n340# sum_carry_block_0/a_264_n284# vdd sum_carry_block_0/w_n6_n290# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1186 sum_carry_block_0/a_136_n1020# sum_carry_block_0/a_110_n1020# gnd Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1187 sum_carry_block_0/a_46_n1020# sum_carry_block_0/a_8_n1020# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1188 sum_carry_block_0/a_430_n340# sum_carry_block_0/a_392_n340# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1189 sum_carry_block_0/a_392_0# sum_carry_block_0/a_366_0# gnd Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1190 sum_carry_block_0/a_264_n340# sum_carry_block_0/a_238_n340# gnd Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1191 sum_carry_block_0/a_200_n1020# sum_carry_block_0/a_211_n996# sum_carry_block_0/a_200_n964# sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=160 pd=56 as=0 ps=0
+M1192 sum_carry_block_0/a_264_n284# sum_carry_block_0/a_238_n340# vdd sum_carry_block_0/w_n6_n290# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1193 sum_carry_block_0/a_430_n340# sum_carry_block_0/a_392_n340# vdd sum_carry_block_0/w_n6_n290# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1194 sum_carry_block_0/a_174_0# sum_carry_block_0/a_136_56# vdd sum_carry_block_0/w_n6_50# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1195 sum_carry_block_0/a_46_0# sum_carry_block_0/a_8_56# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1196 sum_carry_block_0/a_366_0# sum_carry_block_0/a_328_0# vdd sum_carry_block_0/w_n6_50# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1197 sum_carry_block_0/a_366_n680# sum_carry_block_0/a_328_n624# vdd sum_carry_block_0/w_n6_n630# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1198 sum_carry_block_0/S1 sum_carry_block_0/a_402_n1020# sum_carry_block_0/a_427_n964# sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1199 gnd sum_carry_block_0/a_174_0# sum_carry_block_0/a_328_0# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1200 sum_carry_block_0/a_330_n1020# sum_carry_block_0/a_256_n1020# sum_carry_block_0/S0 Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1201 sum_carry_block_0/a_328_n624# pg_block_0/P0 sum_carry_block_0/a_328_n680# Gnd nfet w=10 l=2
++  ad=80 pd=36 as=0 ps=0
+M1202 gnd sum_carry_block_0/a_174_n340# sum_carry_block_0/a_392_n340# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1203 vdd pg_block_0/P0 sum_carry_block_0/a_256_n1020# sum_carry_block_0/w_n6_n970# pfet w=20 l=2
++  ad=0 pd=0 as=140 ps=54
+M1204 pg_block_0/a_680_56# pg_block_0/B3 pg_block_0/a_680_0# Gnd nfet w=10 l=2
++  ad=80 pd=36 as=140 ps=48
+M1205 pg_block_0/a_603_56# pg_block_0/A3 vdd pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=160 pd=56 as=0 ps=0
+M1206 pg_block_0/a_626_56# pg_block_0/a_552_0# pg_block_0/P3 pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=180 pd=58 as=220 ps=62
+M1207 pg_block_0/G1 pg_block_0/a_312_56# vdd pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1208 pg_block_0/P1 pg_block_0/B1 pg_block_0/a_235_0# Gnd nfet w=10 l=2
++  ad=110 pd=42 as=80 ps=36
+M1209 pg_block_0/P2 pg_block_0/B2 pg_block_0/a_419_0# Gnd nfet w=10 l=2
++  ad=110 pd=42 as=80 ps=36
+M1210 pg_block_0/P2 pg_block_0/a_394_0# pg_block_0/a_419_56# pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=220 pd=62 as=160 ps=56
+M1211 pg_block_0/a_26_0# pg_block_0/B0 vdd pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1212 vdd pg_block_0/A1 pg_block_0/a_184_0# pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=140 ps=54
+M1213 pg_block_0/a_258_0# pg_block_0/a_184_0# pg_block_0/P1 Gnd nfet w=10 l=2
++  ad=90 pd=38 as=0 ps=0
+M1214 pg_block_0/G2 pg_block_0/a_496_56# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1215 pg_block_0/G3 pg_block_0/a_680_56# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1216 vdd pg_block_0/B3 pg_block_0/a_680_56# pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=280 ps=68
+M1217 pg_block_0/a_210_0# pg_block_0/B1 gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1218 vdd pg_block_0/B1 pg_block_0/a_312_56# pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=280 ps=68
+M1219 pg_block_0/P0 pg_block_0/a_26_0# pg_block_0/a_51_56# pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=220 pd=62 as=160 ps=56
+M1220 vdd pg_block_0/B2 pg_block_0/a_442_56# pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=180 ps=58
+M1221 gnd pg_block_0/A3 pg_block_0/a_552_0# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=70 ps=34
+M1222 pg_block_0/G3 pg_block_0/a_680_56# vdd pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1223 gnd pg_block_0/A1 pg_block_0/a_184_0# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=70 ps=34
+M1224 gnd pg_block_0/a_210_0# pg_block_0/a_258_0# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1225 gnd pg_block_0/A2 pg_block_0/a_368_0# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=70 ps=34
+M1226 pg_block_0/a_419_56# pg_block_0/A2 vdd pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1227 pg_block_0/a_442_56# pg_block_0/a_368_0# pg_block_0/P2 pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1228 pg_block_0/a_578_0# pg_block_0/B3 vdd pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1229 pg_block_0/a_128_56# pg_block_0/B0 pg_block_0/a_128_0# Gnd nfet w=10 l=2
++  ad=80 pd=36 as=140 ps=48
+M1230 pg_block_0/a_312_56# pg_block_0/B1 pg_block_0/a_312_0# Gnd nfet w=10 l=2
++  ad=80 pd=36 as=140 ps=48
+M1231 pg_block_0/a_210_0# pg_block_0/B1 vdd pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1232 vdd pg_block_0/A3 pg_block_0/a_552_0# pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=140 ps=54
+M1233 pg_block_0/a_312_0# pg_block_0/A1 gnd Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1234 vdd pg_block_0/B0 pg_block_0/a_74_56# pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=180 ps=58
+M1235 pg_block_0/a_312_56# pg_block_0/A1 vdd pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1236 pg_block_0/a_680_56# pg_block_0/A3 vdd pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1237 pg_block_0/a_496_0# pg_block_0/A2 gnd Gnd nfet w=10 l=2
++  ad=140 pd=48 as=0 ps=0
+M1238 pg_block_0/a_603_0# pg_block_0/A3 gnd Gnd nfet w=10 l=2
++  ad=80 pd=36 as=0 ps=0
+M1239 pg_block_0/a_680_0# pg_block_0/A3 gnd Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1240 vdd pg_block_0/A0 pg_block_0/a_0_0# pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=140 ps=54
+M1241 pg_block_0/G0 pg_block_0/a_128_56# vdd pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1242 gnd pg_block_0/A0 pg_block_0/a_0_0# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=70 ps=34
+M1243 pg_block_0/a_74_0# pg_block_0/a_0_0# pg_block_0/P0 Gnd nfet w=10 l=2
++  ad=90 pd=38 as=110 ps=42
+M1244 pg_block_0/P1 pg_block_0/a_210_0# pg_block_0/a_235_56# pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=220 pd=62 as=160 ps=56
+M1245 pg_block_0/a_26_0# pg_block_0/B0 gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1246 pg_block_0/a_51_56# pg_block_0/A0 vdd pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1247 pg_block_0/a_74_56# pg_block_0/a_0_0# pg_block_0/P0 pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1248 gnd pg_block_0/a_26_0# pg_block_0/a_74_0# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1249 vdd pg_block_0/B0 pg_block_0/a_128_56# pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=280 ps=68
+M1250 pg_block_0/P3 pg_block_0/B3 pg_block_0/a_603_0# Gnd nfet w=10 l=2
++  ad=110 pd=42 as=0 ps=0
+M1251 pg_block_0/G1 pg_block_0/a_312_56# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1252 pg_block_0/G2 pg_block_0/a_496_56# vdd pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1253 pg_block_0/a_51_0# pg_block_0/A0 gnd Gnd nfet w=10 l=2
++  ad=80 pd=36 as=0 ps=0
+M1254 pg_block_0/G0 pg_block_0/a_128_56# gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1255 pg_block_0/a_442_0# pg_block_0/a_368_0# pg_block_0/P2 Gnd nfet w=10 l=2
++  ad=90 pd=38 as=0 ps=0
+M1256 pg_block_0/a_626_0# pg_block_0/a_552_0# pg_block_0/P3 Gnd nfet w=10 l=2
++  ad=90 pd=38 as=0 ps=0
+M1257 vdd pg_block_0/B1 pg_block_0/a_258_56# pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=180 ps=58
+M1258 pg_block_0/P3 pg_block_0/a_578_0# pg_block_0/a_603_56# pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1259 pg_block_0/a_235_56# pg_block_0/A1 vdd pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1260 pg_block_0/a_394_0# pg_block_0/B2 vdd pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=140 pd=54 as=0 ps=0
+M1261 pg_block_0/a_578_0# pg_block_0/B3 gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1262 pg_block_0/a_258_56# pg_block_0/a_184_0# pg_block_0/P1 pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1263 vdd pg_block_0/A2 pg_block_0/a_368_0# pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=140 ps=54
+M1264 pg_block_0/a_394_0# pg_block_0/B2 gnd Gnd nfet w=10 l=2
++  ad=70 pd=34 as=0 ps=0
+M1265 pg_block_0/a_496_56# pg_block_0/A2 vdd pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=280 pd=68 as=0 ps=0
+M1266 gnd pg_block_0/a_578_0# pg_block_0/a_626_0# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1267 pg_block_0/a_128_56# pg_block_0/A0 vdd pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1268 vdd pg_block_0/B2 pg_block_0/a_496_56# pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1269 pg_block_0/P0 pg_block_0/B0 pg_block_0/a_51_0# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1270 gnd pg_block_0/a_394_0# pg_block_0/a_442_0# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1271 pg_block_0/a_128_0# pg_block_0/A0 gnd Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1272 vdd pg_block_0/B3 pg_block_0/a_626_56# pg_block_0/w_n6_50# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1273 pg_block_0/a_235_0# pg_block_0/A1 gnd Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1274 pg_block_0/a_419_0# pg_block_0/A2 gnd Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1275 pg_block_0/a_496_56# pg_block_0/B2 pg_block_0/a_496_0# Gnd nfet w=10 l=2
++  ad=80 pd=36 as=0 ps=0
+C0 sum_carry_block_0/a_302_n340# sum_carry_block_0/a_238_n340# 10.58fF
+C1 Cin pg_block_0/G0 16.27fF
+C2 sum_carry_block_0/a_110_n680# sum_carry_block_0/a_110_n1020# 7.39fF
+C3 pg_block_0/P3 pg_block_0/G0 2.08fF
+C4 pg_block_0/P0 pg_block_0/G2 8.48fF
+C5 vdd sum_carry_block_0/a_110_0# 4.44fF
+C6 sum_carry_block_0/a_46_n1020# sum_carry_block_0/a_110_n1020# 7.42fF
+C7 sum_carry_block_0/a_366_n680# sum_carry_block_0/a_238_n680# 5.41fF
+C8 pg_block_0/P2 pg_block_0/P1 30.36fF
+C9 pg_block_0/P3 pg_block_0/P2 22.47fF
+C10 sum_carry_block_0/a_430_n340# sum_carry_block_0/a_302_n340# 9.47fF
+C11 sum_carry_block_0/S1 sum_carry_block_0/S2 3.90fF
+C12 pg_block_0/P0 pg_block_0/G3 17.09fF
+C13 sum_carry_block_0/a_238_0# sum_carry_block_0/a_302_0# 9.85fF
+C14 pg_block_0/A2 pg_block_0/A3 4.32fF
+C15 sum_carry_block_0/a_302_0# sum_carry_block_0/a_366_0# 9.26fF
+C16 pg_block_0/B2 pg_block_0/B3 8.88fF
+C17 sum_carry_block_0/a_110_n680# sum_carry_block_0/a_238_n340# 6.28fF
+C18 sum_carry_block_0/S1 sum_carry_block_0/S0 4.89fF
+C19 sum_carry_block_0/a_238_n680# sum_carry_block_0/a_174_n1020# 6.64fF
+C20 gnd pg_block_0/B0 4.74fF
+C21 sum_carry_block_0/a_110_n340# sum_carry_block_0/a_174_n340# 11.67fF
+C22 pg_block_0/P3 sum_carry_block_0/a_46_n340# 6.87fF
+C23 Cin sum_carry_block_0/a_430_0# 2.88fF
+C24 sum_carry_block_0/a_238_0# sum_carry_block_0/a_46_n340# 4.92fF
+C25 sum_carry_block_0/a_238_n680# sum_carry_block_0/a_110_n680# 6.41fF
+C26 sum_carry_block_0/a_46_0# pg_block_0/P2 6.79fF
+C27 sum_carry_block_0/Cout sum_carry_block_0/S0 5.88fF
+C28 pg_block_0/B2 pg_block_0/B1 10.19fF
+C29 sum_carry_block_0/S2 sum_carry_block_0/S3 2.91fF
+C30 pg_block_0/P0 pg_block_0/P1 31.01fF
+C31 sum_carry_block_0/a_174_0# sum_carry_block_0/a_366_0# 9.14fF
+C32 pg_block_0/G3 pg_block_0/G2 13.94fF
+C33 pg_block_0/G1 pg_block_0/G2 25.30fF
+C34 vdd pg_block_0/G3 5.60fF
+C35 gnd sum_carry_block_0/a_110_0# 2.87fF
+C36 sum_carry_block_0/a_366_n340# sum_carry_block_0/a_174_n340# 10.03fF
+C37 sum_carry_block_0/a_110_0# sum_carry_block_0/a_430_0# 6.34fF
+C38 pg_block_0/A2 pg_block_0/A1 2.80fF
+C39 sum_carry_block_0/a_430_n340# sum_carry_block_0/a_110_n340# 9.34fF
+C40 sum_carry_block_0/Cout Cin 4.21fF
+C41 Cin sum_carry_block_0/a_494_n340# 4.49fF
+C42 pg_block_0/P3 sum_carry_block_0/a_46_0# 7.28fF
+C43 pg_block_0/B0 pg_block_0/B1 11.50fF
+C44 sum_carry_block_0/a_46_n340# sum_carry_block_0/a_366_n340# 9.90fF
+C45 pg_block_0/G1 pg_block_0/G0 27.32fF
+C46 sum_carry_block_0/a_174_0# sum_carry_block_0/a_46_0# 10.94fF
+C47 sum_carry_block_0/a_494_n340# sum_carry_block_0/a_430_0# 2.27fF
+C48 sum_carry_block_0/S3 sum_carry_block_0/a_46_n1020# 2.29fF
+C49 vdd Cin 6.33fF
+C50 pg_block_0/B0 pg_block_0/A3 5.84fF
+C51 sum_carry_block_0/a_174_n1020# sum_carry_block_0/a_110_n1020# 7.05fF
+C52 pg_block_0/B3 Gnd 8.66fF
+C53 pg_block_0/A3 Gnd 4.96fF
+C54 pg_block_0/B2 Gnd 8.91fF
+C55 pg_block_0/A2 Gnd 4.08fF
+C56 pg_block_0/B1 Gnd 9.16fF
+C57 pg_block_0/A1 Gnd 3.20fF
+C58 pg_block_0/B0 Gnd 9.42fF
+C59 pg_block_0/A0 Gnd 2.31fF
+C60 pg_block_0/w_n6_50# Gnd 23.72fF
+C61 sum_carry_block_0/S3 Gnd 2.75fF
+C62 sum_carry_block_0/S2 Gnd 3.18fF
+C63 sum_carry_block_0/S1 Gnd 3.61fF
+C64 sum_carry_block_0/S0 Gnd 4.04fF
+C65 sum_carry_block_0/Cout Gnd 3.99fF
+C66 sum_carry_block_0/a_174_n1020# Gnd 13.09fF
+C67 sum_carry_block_0/a_110_n1020# Gnd 12.62fF
+C68 sum_carry_block_0/a_46_n1020# Gnd 12.26fF
+C69 pg_block_0/G3 Gnd 17.67fF
+C70 sum_carry_block_0/a_211_n996# Gnd 4.32fF
+C71 sum_carry_block_0/a_147_n996# Gnd 4.03fF
+C72 sum_carry_block_0/a_83_n996# Gnd 3.97fF
+C73 sum_carry_block_0/a_19_n996# Gnd 3.97fF
+C74 sum_carry_block_0/a_366_n680# Gnd 12.38fF
+C75 sum_carry_block_0/a_238_n680# Gnd 15.55fF
+C76 sum_carry_block_0/a_110_n680# Gnd 17.22fF
+C77 pg_block_0/P3 Gnd 14.09fF
+C78 sum_carry_block_0/a_494_n340# Gnd 9.98fF
+C79 sum_carry_block_0/a_302_n340# Gnd 11.52fF
+C80 sum_carry_block_0/a_430_n340# Gnd 10.84fF
+C81 sum_carry_block_0/a_174_n340# Gnd 12.11fF
+C82 sum_carry_block_0/a_366_n340# Gnd 11.09fF
+C83 sum_carry_block_0/a_46_n340# Gnd 12.82fF
+C84 pg_block_0/G2 Gnd 17.81fF
+C85 sum_carry_block_0/a_238_n340# Gnd 13.15fF
+C86 sum_carry_block_0/a_110_n340# Gnd 16.19fF
+C87 pg_block_0/P2 Gnd 39.35fF
+C88 gnd Gnd 26.02fF
+C89 sum_carry_block_0/a_430_0# Gnd 13.14fF
+C90 sum_carry_block_0/a_110_0# Gnd 15.20fF
+C91 vdd Gnd 16.41fF
+C92 sum_carry_block_0/a_302_0# Gnd 10.30fF
+C93 sum_carry_block_0/a_366_0# Gnd 9.85fF
+C94 sum_carry_block_0/a_174_0# Gnd 10.95fF
+C95 pg_block_0/G1 Gnd 19.81fF
+C96 sum_carry_block_0/a_238_0# Gnd 11.30fF
+C97 pg_block_0/P1 Gnd 29.18fF
+C98 sum_carry_block_0/a_46_0# Gnd 12.31fF
+C99 pg_block_0/G0 Gnd 19.89fF
+C100 Cin Gnd 23.76fF
+C101 pg_block_0/P0 Gnd 28.76fF
+C102 sum_carry_block_0/w_n6_n970# Gnd 23.72fF
+C103 sum_carry_block_0/w_n6_n630# Gnd 23.72fF
+C104 sum_carry_block_0/w_n6_n290# Gnd 23.72fF
+C105 sum_carry_block_0/w_n6_50# Gnd 23.72fF

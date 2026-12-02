@@ -1,0 +1,20 @@
+magic
+tech scmos
+timestamp 1796117710
+<< metal1 >>
+rect -46 83 -8 87
+rect -12 44 -8 83
+rect -47 38 -21 42
+rect -12 40 14 44
+rect -26 20 -21 38
+rect -26 16 6 20
+rect -82 0 8 3
+use project_nand  project_nand_0
+timestamp 1796114549
+transform 1 0 -75 0 1 55
+box -17 -55 32 32
+use inverter  inverter_0
+timestamp 1612113721
+transform 1 0 10 0 1 26
+box -10 -25 20 18
+<< end >>

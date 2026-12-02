@@ -1,0 +1,17 @@
+* SPICE3 file created from project_or.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 m1_n36_48# project_nor_0/a project_nor_0/gnd Gnd nfet w=4 l=2
++  ad=80 pd=48 as=148 ps=98
+M1001 m1_n36_48# project_nor_0/b project_nor_0/a_n9_n10# project_nor_0/w_n30_n18# pfet w=16 l=2
++  ad=176 pd=54 as=320 ps=72
+M1002 project_nor_0/a_n9_n10# project_nor_0/a project_nor_0/vdd project_nor_0/w_n30_n18# pfet w=16 l=2
++  ad=0 pd=0 as=224 ps=82
+M1003 project_nor_0/gnd project_nor_0/b m1_n36_48# Gnd nfet w=4 l=2
++  ad=0 pd=0 as=0 ps=0
+M1004 project_inverter_0/a_3_n42# m1_n36_48# project_nor_0/vdd project_inverter_0/w_n11_n19# pfet w=8 l=2
++  ad=56 pd=30 as=0 ps=0
+M1005 project_inverter_0/a_3_n42# m1_n36_48# project_nor_0/gnd Gnd nfet w=4 l=2
++  ad=28 pd=22 as=0 ps=0
+C0 project_nor_0/w_n30_n18# Gnd 2.17fF

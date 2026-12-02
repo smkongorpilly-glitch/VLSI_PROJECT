@@ -1,0 +1,30 @@
+timestamp 1796146314
+version 8.3
+tech scmos
+style TSMC0.18um(tsmc18)from:t11b
+scale 1000 1 9
+resistclasses 6700 7500 929000 929000 1 7700 7700 80 80 80 70 70 40
+use project_half_adder project_half_adder_0 1 0 28 0 1 96
+use project_half_adder project_half_adder_1 1 0 308 0 1 63
+use project_or project_or_0 1 0 612 0 1 -54
+node "c_in" 1 410.904 268 -13 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 160 74 0 0 0 0 0 0 0 0
+node "carry_out" 1 296.68 657 -17 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 438 158 0 0 0 0 0 0 0 0 0 0
+node "m1_439_n17#" 3 1031.29 439 -17 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 354 160 288 144 0 0 0 0 0 0 0 0
+node "m1_154_16#" 4 2406.45 154 16 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4522 976 0 0 0 0 0 0 0 0 0 0
+node "sum_out" 1 257.281 424 104 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 345 148 0 0 0 0 0 0 0 0 0 0
+node "m1_144_136#" 2 1100.95 144 136 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1988 472 0 0 0 0 0 0 0 0 0 0
+subcap "m1_154_16#" -2247.83
+subcap "m1_439_n17#" -546.098
+cap "m1_439_n17#" "project_or_0/project_nor_0/b" 83.1474
+cap "project_or_0/project_nor_0/a" "m1_439_n17#" 5.48
+subcap "carry_out" -144.278
+subcap "m1_154_16#" -2342.6
+subcap "m1_144_136#" -930.841
+merge "project_or_0/project_nor_0/gnd" "project_half_adder_0/project_and_0/inverter_0/out" -577.639 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -988 -265 0 0 0 0 0 0 0 0 0 0
+merge "project_half_adder_0/project_and_0/inverter_0/out" "m1_154_16#"
+merge "project_half_adder_1/m1_n10_25#" "c_in" -84.7512 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -8 -16 0 0 0 0 0 0 0 0
+merge "project_half_adder_1/xor_gate_0/Y" "sum_out" -63.5652 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -68 -42 0 0 0 0 0 0 0 0 0 0
+merge "project_half_adder_1/m1_117_n80#" "m1_439_n17#" -1041.1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -384 -204 132 -148 0 0 0 0 0 0 0 0
+merge "project_or_0/project_inverter_0/a_3_n42#" "carry_out" -191.722 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -258 -110 0 0 0 0 0 0 0 0 0 0
+merge "project_half_adder_0/xor_gate_0/Y" "project_half_adder_1/m1_n28_n59#" -174.535 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -248 -96 0 0 0 0 0 0 0 0 0 0
+merge "project_half_adder_1/m1_n28_n59#" "m1_144_136#"

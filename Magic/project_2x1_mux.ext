@@ -1,0 +1,26 @@
+timestamp 1796147644
+version 8.3
+tech scmos
+style TSMC0.18um(tsmc18)from:t11b
+scale 1000 1 9
+resistclasses 6700 7500 929000 929000 1 7700 7700 80 80 80 70 70 40
+use inverter inverter_0 1 0 -47 0 1 20
+use project_or project_or_0 1 0 258 0 1 -35
+use project_and project_and_1 1 0 72 0 1 -89
+use project_and project_and_0 1 0 80 0 1 12
+node "m1_n72_n52#" 2 532.984 -72 -52 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 761 292 0 0 0 0 0 0 0 0 0 0
+node "m1_97_n73#" 2 917.356 97 -73 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1521 436 0 0 0 0 0 0 0 0 0 0
+node "m1_n29_10#" 1 656.78 -29 10 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 234 114 234 90 0 0 0 0 0 0 0 0
+subcap "m1_n29_10#" -624.455
+subcap "m1_97_n73#" -791.292
+cap "project_and_1/inverter_0/w_n8_n5#" "project_and_1/inverter_0/out" 2.004
+cap "inverter_0/out" "project_and_0/project_nand_0/f" 18.5571
+cap "inverter_0/out" "inverter_0/vdd" 41.238
+cap "project_and_0/project_nand_0/a" "inverter_0/out" 7.464
+merge "project_and_0/project_nand_0/b" "inverter_0/out" -87.732 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -28 -30 0 0 0 0 0 0 0 0 0 0
+merge "inverter_0/out" "m1_n29_10#"
+merge "project_and_1/project_nand_0/a" "inverter_0/in" -74.6316 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -84 -48 0 0 0 0 0 0 0 0 0 0
+merge "inverter_0/in" "m1_n72_n52#"
+merge "project_and_0/inverter_0/out" "project_or_0/project_nor_0/a" -79.548 0 0 0 0 0 0 0 0 0 0 0 0 0 0 40 -90 0 0 0 0 0 0 0 0 0 0
+merge "project_or_0/project_nor_0/a" "project_and_1/inverter_0/out"
+merge "project_and_1/inverter_0/out" "m1_97_n73#"

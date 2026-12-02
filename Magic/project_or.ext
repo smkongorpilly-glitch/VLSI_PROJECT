@@ -1,0 +1,21 @@
+timestamp 1796128141
+version 8.3
+tech scmos
+style TSMC0.18um(tsmc18)from:t11b
+scale 1000 1 9
+resistclasses 6700 7500 929000 929000 1 7700 7700 80 80 80 70 70 40
+use project_inverter project_inverter_0 1 0 26 0 1 66
+use project_nor project_nor_0 1 0 -67 0 1 86
+node "m1_n53_n2#" 1 466.901 -53 -2 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 869 192 0 0 0 0 0 0 0 0 0 0
+node "m1_n36_48#" 1 255.485 -36 48 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 352 144 0 0 0 0 0 0 0 0 0 0
+node "m1_n41_104#" 1 472.311 -41 104 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 810 216 0 0 0 0 0 0 0 0 0 0
+subcap "m1_n53_n2#" -59.3301
+subcap "m1_n41_104#" -584.14
+subcap "m1_n41_104#" -244.334
+cap "project_nor_0/w_n30_n18#" "project_nor_0/vdd" 1.002
+merge "project_inverter_0/vdd" "project_nor_0/vdd" -90.9996 0 0 0 0 0 0 0 0 0 0 0 0 0 0 156 -139 0 0 0 0 0 0 0 0 0 0
+merge "project_nor_0/vdd" "m1_n41_104#"
+merge "project_inverter_0/gnd" "project_nor_0/gnd" -283.166 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -465 -136 0 0 0 0 0 0 0 0 0 0
+merge "project_nor_0/gnd" "m1_n53_n2#"
+merge "project_inverter_0/a_n5_n29#" "project_nor_0/a_n9_n63#" -143.513 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -172 -89 0 0 0 0 0 0 0 0 0 0
+merge "project_nor_0/a_n9_n63#" "m1_n36_48#"

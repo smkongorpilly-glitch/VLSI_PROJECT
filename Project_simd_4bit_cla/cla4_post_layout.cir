@@ -1,0 +1,89 @@
+.title cla4_post_layout
+* Post-layout functional & power simulation of 4-bit CLA Adder
+* Extracted from Magic: cla_4_bit.spice (276 MOSFETs + 105 parasitic/coupling caps)
+* Verifies 16 comprehensive arithmetic vectors (10 ns/vector, 0..160 ns):
+*   V0  (0-10n):    0 +  0 + 0 =  0 (S=0000, Cout=0)
+*   V1  (10-20n):   0 +  0 + 1 =  1 (S=0001, Cout=0)
+*   V2  (20-30n):  15 +  0 + 0 = 15 (S=1111, Cout=0)
+*   V3  (30-40n):  15 +  0 + 1 = 16 (S=0000, Cout=1)  [full propagate]
+*   V4  (40-50n):   0 + 15 + 1 = 16 (S=0000, Cout=1)  [symmetric propagate]
+*   V5  (50-60n):  15 + 15 + 0 = 30 (S=1110, Cout=1)  [full generate]
+*   V6  (60-70n):  15 + 15 + 1 = 31 (S=1111, Cout=1)  [max + max + 1]
+*   V7  (70-80n):  10 +  5 + 0 = 15 (S=1111, Cout=0)
+*   V8  (80-90n):  10 +  5 + 1 = 16 (S=0000, Cout=1)
+*   V9  (90-100n):  5 +  3 + 0 =  8 (S=1000, Cout=0)
+*   V10 (100-110n): 7 +  1 + 0 =  8 (S=1000, Cout=0)
+*   V11 (110-120n): 8 +  8 + 0 = 16 (S=0000, Cout=1)
+*   V12 (120-130n):12 +  7 + 1 = 20 (S=0100, Cout=1)
+*   V13 (130-140n): 3 +  4 + 1 =  8 (S=1000, Cout=0)
+*   V14 (140-150n):11 +  6 + 0 = 17 (S=0001, Cout=1)
+*   V15 (150-160n): 9 +  6 + 0 = 15 (S=1111, Cout=0)
+
+.include TSMC_180nm.txt
+.include cla4_post_layout.sp
+
+.option scale=0.09u
+
+.param SUPPLY=1.8
+
+.global gnd vdd
+
+VDD vdd gnd {SUPPLY}
+
+* Bit-level PWL vectors (100 ps transitions at every 10 ns boundary)
+* A = [0, 0, 15, 15, 0, 15, 15, 10, 10, 5, 7, 8, 12, 3, 11, 9]
+VA0 A0 gnd PWL(0 0 20n 0 20.1n 1.8 40n 1.8 40.1n 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0 90n 0 90.1n 1.8 110n 1.8 110.1n 0 130n 0 130.1n 1.8 160n 1.8)
+VA1 A1 gnd PWL(0 0 20n 0 20.1n 1.8 40n 1.8 40.1n 0 50n 0 50.1n 1.8 90n 1.8 90.1n 0 100n 0 100.1n 1.8 110n 1.8 110.1n 0 130n 0 130.1n 1.8 150n 1.8 150.1n 0 160n 0)
+VA2 A2 gnd PWL(0 0 20n 0 20.1n 1.8 40n 1.8 40.1n 0 50n 0 50.1n 1.8 70n 1.8 70.1n 0 90n 0 90.1n 1.8 110n 1.8 110.1n 0 120n 0 120.1n 1.8 130n 1.8 130.1n 0 160n 0)
+VA3 A3 gnd PWL(0 0 20n 0 20.1n 1.8 40n 1.8 40.1n 0 50n 0 50.1n 1.8 90n 1.8 90.1n 0 110n 0 110.1n 1.8 130n 1.8 130.1n 0 140n 0 140.1n 1.8 160n 1.8)
+
+* B = [0, 0, 0, 0, 15, 15, 15, 5, 5, 3, 1, 8, 7, 4, 6, 6]
+VB0 B0 gnd PWL(0 0 40n 0 40.1n 1.8 110n 1.8 110.1n 0 120n 0 120.1n 1.8 130n 1.8 130.1n 0 160n 0)
+VB1 B1 gnd PWL(0 0 40n 0 40.1n 1.8 70n 1.8 70.1n 0 90n 0 90.1n 1.8 100n 1.8 100.1n 0 120n 0 120.1n 1.8 130n 1.8 130.1n 0 140n 0 140.1n 1.8 160n 1.8)
+VB2 B2 gnd PWL(0 0 40n 0 40.1n 1.8 90n 1.8 90.1n 0 120n 0 120.1n 1.8 160n 1.8)
+VB3 B3 gnd PWL(0 0 40n 0 40.1n 1.8 70n 1.8 70.1n 0 110n 0 110.1n 1.8 120n 1.8 120.1n 0 160n 0)
+
+* Cin = [0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 0, 0, 1, 1, 0, 0]
+VCin Cin gnd PWL(0 0 10n 0 10.1n 1.8 20n 1.8 20.1n 0 30n 0 30.1n 1.8 50n 1.8 50.1n 0 60n 0 60.1n 1.8 70n 1.8 70.1n 0 80n 0 80.1n 1.8 90n 1.8 90.1n 0 120n 0 120.1n 1.8 140n 1.8 140.1n 0 160n 0)
+
+XCLA A0 A1 A2 A3 B0 B1 B2 B3 Cin S0 S1 S2 S3 Cout vdd gnd CLA4_PL
+
+CS0   S0   gnd 10f
+CS1   S1   gnd 10f
+CS2   S2   gnd 10f
+CS3   S3   gnd 10f
+CCout Cout gnd 10f
+
+.control
+set hcopypscolor = 1
+set color0=white
+set color1=black
+
+tran 20p 160n
+
+plot v(S0)+8 v(S1)+6 v(S2)+4 v(S3)+2 v(Cout)
+plot v(S0)
+plot v(S1)
+plot v(S2)
+plot v(S3)
+plot v(Cout)
+
+let pwr = -v(vdd)*i(VDD)
+plot pwr
+
+meas tran PAVG AVG pwr FROM=1n TO=160n
+meas tran PMAX MAX pwr FROM=1n TO=160n
+meas tran ETOTAL INTEG pwr FROM=1n TO=160n
+
+* Sample every vector mid-cycle (t = 5n, 15n, ..., 155n)
+foreach idx 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+  let ts = $idx * 10n + 5n
+  meas tran s0_$idx   FIND v(S0)   AT=$&ts
+  meas tran s1_$idx   FIND v(S1)   AT=$&ts
+  meas tran s2_$idx   FIND v(S2)   AT=$&ts
+  meas tran s3_$idx   FIND v(S3)   AT=$&ts
+  meas tran cout_$idx FIND v(Cout) AT=$&ts
+end
+
+.endc
+.end

@@ -1,0 +1,42 @@
+.title half_adder
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param width_N={10*LAMBDA}
+.param width_P={20*LAMBDA}
+
+.include "TSMC_180nm.txt"
+.include "xor.sp"
+.include "and.sp"
+
+.global vdd
+
+VDD vdd 0 {SUPPLY}
+
+VA A 0 PULSE(0 1.8 0 100p 100p 20n 40n)
+VB B 0 PULSE(0 1.8 10n 100p 100p 40n 80n)
+
+XXOR A B SUM vdd 0 XOR2
+XAND A B CARRY vdd 0 AND2
+
+CSUM SUM 0 10f
+CCARRY CARRY 0 10f
+
+.control
+
+tran 10p 160n
+
+plot v(A) v(B) v(SUM) v(CARRY)
+
+meas tran SUM_VOH AVG v(SUM) FROM=12n TO=18n
+meas tran SUM_VOL AVG v(SUM) FROM=32n TO=38n
+
+meas tran CARRY_VOH AVG v(CARRY) FROM=42n TO=58n
+meas tran CARRY_VOL AVG v(CARRY) FROM=12n TO=18n
+
+let power = -v(vdd)*i(VDD)
+meas tran PAVG AVG power FROM=0 TO=160n
+meas tran PMAX MAX power FROM=0 TO=160n
+
+.endc
+
+.end

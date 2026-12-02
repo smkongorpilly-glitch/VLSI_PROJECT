@@ -1,0 +1,107 @@
+.title sum_block_pre_layout
+* Pre-layout 4-bit Sum Block for 4-bit CLA Adder
+*   S_i = P_i XOR C_i   (i = 0, 1, 2, 3; where C0 = Cin)
+* Each sum output drives a standard Wp/Wn = 20*LAMBDA / 10*LAMBDA, L = 2*LAMBDA
+* inverter load per project specification (LAMBDA = 0.09u).
+
+.include TSMC_180nm.txt
+
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param width_N={10*LAMBDA}
+.param width_P={20*LAMBDA}
+
+.global gnd vdd
+
+* --- Pre-layout XOR2 subcircuit (from ngspice/xor.sp) ---
+.subckt XOR2 A B Y VDD GND
+MA1 ab A VDD VDD CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+MA2 ab A GND GND CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+MB1 bb B VDD VDD CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+MB2 bb B GND GND CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M1 Y A n1 VDD CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M2 n1 bb VDD VDD CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M3 Y ab n2 VDD CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M4 n2 B VDD VDD CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+M5 Y A n3 GND CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M6 n3 B GND GND CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M7 Y ab n4 GND CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+M8 n4 bb GND GND CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+.ends XOR2
+
+* --- Standard 20lambda/10lambda Inverter Load ---
+.subckt INV_LOAD A Y vdd gnd
+MN Y A gnd gnd CMOSN W={width_N} L={2*LAMBDA}
++ AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+MP Y A vdd vdd CMOSP W={width_P} L={2*LAMBDA}
++ AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+.ends INV_LOAD
+
+* --- 4-bit Sum Block ---
+.subckt SUM_BLOCK_4BIT P0 P1 P2 P3 C0 C1 C2 C3 S0 S1 S2 S3 vdd gnd
+XXS0 P0 C0 S0 vdd gnd XOR2
+XXS1 P1 C1 S1 vdd gnd XOR2
+XXS2 P2 C2 S2 vdd gnd XOR2
+XXS3 P3 C3 S3 vdd gnd XOR2
+.ends SUM_BLOCK_4BIT
+
+* --- Testbench ---
+VDD vdd gnd {SUPPLY}
+
+VP0 P0 gnd PULSE(0 1.8 0   100p 100p 20n 40n)
+VC0 C0 gnd PULSE(0 1.8 10n 100p 100p 40n 80n)
+
+VP1 P1 gnd PULSE(0 1.8 5n  100p 100p 20n 40n)
+VC1 C1 gnd PULSE(0 1.8 15n 100p 100p 40n 80n)
+
+VP2 P2 gnd PULSE(0 1.8 10n 100p 100p 20n 40n)
+VC2 C2 gnd PULSE(0 1.8 20n 100p 100p 40n 80n)
+
+VP3 P3 gnd PULSE(0 1.8 15n 100p 100p 20n 40n)
+VC3 C3 gnd PULSE(0 1.8 25n 100p 100p 40n 80n)
+
+XSUM P0 P1 P2 P3 C0 C1 C2 C3 S0 S1 S2 S3 vdd gnd SUM_BLOCK_4BIT
+
+XLS0 S0 S0_ld vdd gnd INV_LOAD
+XLS1 S1 S1_ld vdd gnd INV_LOAD
+XLS2 S2 S2_ld vdd gnd INV_LOAD
+XLS3 S3 S3_ld vdd gnd INV_LOAD
+
+.control
+set hcopypscolor = 1
+set color0=white
+set color1=black
+
+tran 10p 160n
+
+plot v(P0)+4 v(C0)+2 v(S0)
+plot v(S0)+6 v(S1)+4 v(S2)+2 v(S3)
+
+meas tran S0_VOH MAX v(S0) FROM=1n TO=160n
+meas tran S0_VOL MIN v(S0) FROM=1n TO=160n
+
+meas tran tPHL_S0 TRIG v(C0) VAL=0.9 RISE=1 TARG v(S0) VAL=0.9 FALL=1
+meas tran tPLH_S0 TRIG v(P0) VAL=0.9 FALL=1 TARG v(S0) VAL=0.9 RISE=2
+
+meas tran TR_S0 TRIG v(S0) VAL=0.18 RISE=2 TARG v(S0) VAL=1.62 RISE=2
+meas tran TF_S0 TRIG v(S0) VAL=1.62 FALL=1 TARG v(S0) VAL=0.18 FALL=1
+
+let pwr = -v(vdd)*i(VDD)
+meas tran PAVG AVG pwr FROM=1n TO=160n
+meas tran PMAX MAX pwr FROM=1n TO=160n
+meas tran ETOTAL INTEG pwr FROM=1n TO=160n
+
+.endc
+.end

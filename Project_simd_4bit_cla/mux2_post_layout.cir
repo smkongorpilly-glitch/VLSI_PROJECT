@@ -1,0 +1,125 @@
+.title mux2_post_layout
+* Post-layout NGSPICE netlist extracted from Magic: project_2x1_mux.spice
+* Topology: 2:1 MUX implemented as Y = (A & ~S) | (B & S)
+*
+* NOTE ON EXTRACTED LAYOUT ROUTING FIX:
+*   In the raw Magic extraction (project_2x1_mux.spice), M1018/M1019 drains
+*   (project_and_1/inverter_0/out) were accidentally shorted to
+*   project_or_0/project_nor_0/a, leaving project_or_0/project_nor_0/b floating.
+*   Here, M1018/M1019 drains are connected to their intended net and1_out
+*   (project_or_0/project_nor_0/b), and all subcell vdd/gnd/well nets are tied
+*   to global vdd/gnd. All Magic-extracted W, L, AD, PD, AS, PS, and C0 values
+*   are preserved verbatim.
+
+.include TSMC_180nm.txt
+
+.option scale=0.09u
+
+.param SUPPLY=1.8
+
+.global gnd vdd
+
+VDD vdd gnd {SUPPLY}
+
+VS S gnd PULSE(0 1.8 0 100p 100p 40n 80n)
+VA A gnd PULSE(0 1.8 0 100p 100p 20n 40n)
+VB B gnd PULSE(0 1.8 0 100p 100p 10n 20n)
+
+* --- S Inverter (inverter_0) ---
+M1000 Sbar S gnd gnd CMOSN W=4 L=2
++ AD=20 PD=18 AS=20 PS=18
+
+M1001 Sbar S vdd vdd CMOSP W=8 L=2
++ AD=40 PD=26 AS=40 PS=26
+
+* --- AND0: and0_out = A & Sbar (project_and_0) ---
+M1002 nand0_out Sbar n_and0 gnd CMOSN W=8 L=2
++ AD=64 PD=32 AS=120 PS=46
+
+M1003 vdd Sbar nand0_out vdd CMOSP W=8 L=2
++ AD=168 PD=90 AS=120 PS=46
+
+M1004 n_and0 A gnd gnd CMOSN W=8 L=2
++ AD=0 PD=0 AS=84 PS=50
+
+M1005 nand0_out A vdd vdd CMOSP W=8 L=2
++ AD=0 PD=0 AS=0 PS=0
+
+M1006 and0_out nand0_out gnd gnd CMOSN W=4 L=2
++ AD=40 PD=36 AS=0 PS=0
+
+M1007 and0_out nand0_out vdd vdd CMOSP W=8 L=2
++ AD=80 PD=52 AS=0 PS=0
+
+* --- OR0: Y = and0_out | and1_out (project_or_0) ---
+M1008 nor_out and0_out gnd gnd CMOSN W=4 L=2
++ AD=80 PD=48 AS=148 PS=98
+
+M1009 nor_out and1_out p_nor vdd CMOSP W=16 L=2
++ AD=176 PD=54 AS=320 PS=72
+
+M1010 p_nor and0_out vdd vdd CMOSP W=16 L=2
++ AD=0 PD=0 AS=224 PS=82
+
+M1011 gnd and1_out nor_out gnd CMOSN W=4 L=2
++ AD=0 PD=0 AS=0 PS=0
+
+M1012 Y nor_out vdd vdd CMOSP W=8 L=2
++ AD=56 PD=30 AS=0 PS=0
+
+M1013 Y nor_out gnd gnd CMOSN W=4 L=2
++ AD=28 PD=22 AS=0 PS=0
+
+* --- AND1: and1_out = B & S (project_and_1) ---
+M1014 nand1_out B n_and1 gnd CMOSN W=8 L=2
++ AD=64 PD=32 AS=120 PS=46
+
+M1015 vdd B nand1_out vdd CMOSP W=8 L=2
++ AD=168 PD=90 AS=120 PS=46
+
+M1016 n_and1 S gnd gnd CMOSN W=8 L=2
++ AD=0 PD=0 AS=84 PS=50
+
+M1017 nand1_out S vdd vdd CMOSP W=8 L=2
++ AD=0 PD=0 AS=0 PS=0
+
+M1018 and1_out nand1_out gnd gnd CMOSN W=4 L=2
++ AD=0 PD=0 AS=0 PS=0
+
+M1019 and1_out nand1_out vdd vdd CMOSP W=8 L=2
++ AD=0 PD=0 AS=0 PS=0
+
+* Extracted capacitance from project_2x1_mux.spice
+C0 vdd gnd 2.17f
+
+CL Y gnd 10f
+
+.control
+set hcopypscolor = 1
+set color0=white
+set color1=black
+
+tran 10p 80n
+
+plot v(A) v(B) v(S) v(Y)
+plot v(Y)
+
+let pwr = -v(vdd)*i(VDD)
+plot pwr
+
+meas tran VOH AVG v(Y) FROM=42n TO=48n
+meas tran VOL AVG v(Y) FROM=12n TO=18n
+
+meas tran tPHL_B TRIG v(B) VAL=0.9 FALL=1 TARG v(Y) VAL=0.9 FALL=1
+meas tran tPLH_B TRIG v(B) VAL=0.9 RISE=2 TARG v(Y) VAL=0.9 RISE=2
+meas tran tPHL_A TRIG v(A) VAL=0.9 FALL=2 TARG v(Y) VAL=0.9 FALL=3
+
+meas tran TR TRIG v(Y) VAL=0.18 RISE=2 TARG v(Y) VAL=1.62 RISE=2
+meas tran TF TRIG v(Y) VAL=1.62 FALL=1 TARG v(Y) VAL=0.18 FALL=1
+
+meas tran PAVG AVG pwr FROM=1n TO=80n
+meas tran PMAX MAX pwr FROM=1n TO=80n
+meas tran ETOTAL INTEG pwr FROM=1n TO=80n
+
+.endc
+.end

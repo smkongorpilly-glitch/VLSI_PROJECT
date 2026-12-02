@@ -1,0 +1,22 @@
+magic
+tech scmos
+timestamp 1796128141
+<< metal1 >>
+rect -41 104 21 113
+rect 15 90 21 104
+rect 15 82 36 90
+rect -36 48 3 53
+rect -2 43 3 48
+rect -2 37 20 43
+rect 13 8 25 16
+rect -53 5 25 8
+rect -53 -2 24 5
+use project_nor  project_nor_0
+timestamp 1796127861
+transform 1 0 -67 0 1 86
+box -36 -88 54 27
+use project_inverter  project_inverter_0
+timestamp 1796114085
+transform 1 0 26 0 1 66
+box -13 -56 26 21
+<< end >>

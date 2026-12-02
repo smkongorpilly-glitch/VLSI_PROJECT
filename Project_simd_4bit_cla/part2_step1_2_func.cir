@@ -1,0 +1,64 @@
+.title Part_II_Step1_2_PostLayout_SIMD_Func
+.include "TSMC_180nm.txt"
+.option scale=0.09u
+.param SUPPLY=1.8
+
+.include "inv_pl.sp"
+.include "cla4_post_layout.sp"
+.include "mux2_pl.sp"
+.include "simd_8bit_post_layout.sp"
+
+.global gnd vdd
+VDD vdd 0 {SUPPLY}
+
+VMODE SIMD_MODE 0 PWL(0 0 20n 0 20.1n 1.8 40n 1.8 40.1n 0 60n 0 60.1n 1.8 80n 1.8 80.1n 0 100n 0 100.1n 1.8 120n 1.8)
+
+VA0 A0 0 DC 1.8
+VA1 A1 0 DC 1.8
+VA2 A2 0 DC 1.8
+VA3 A3 0 PWL(0 1.8 80n 1.8 80.1n 0 100n 0 100.1n 1.8 120n 1.8)
+VA4 A4 0 PWL(0 0 40n 0 40.1n 1.8 80n 1.8 80.1n 0 100n 0 100.1n 1.8 120n 1.8)
+VA5 A5 0 PWL(0 0 40n 0 40.1n 1.8 80n 1.8 80.1n 0 120n 0)
+VA6 A6 0 PWL(0 0 40n 0 40.1n 1.8 80n 1.8 80.1n 0 100n 0 100.1n 1.8 120n 1.8)
+VA7 A7 0 PWL(0 0 40n 0 40.1n 1.8 100n 1.8 100.1n 0 120n 0)
+
+VB0 B0 0 PWL(0 1.8 40n 1.8 40.1n 0 80n 0 80.1n 1.8 120n 1.8)
+VB1 B1 0 PWL(0 0 100n 0 100.1n 1.8 120n 1.8)
+VB2 B2 0 DC 0
+VB3 B3 0 PWL(0 0 80n 0 80.1n 1.8 100n 1.8 100.1n 0 120n 0)
+VB4 B4 0 PWL(0 0 80n 0 80.1n 1.8 120n 1.8)
+VB5 B5 0 PWL(0 0 100n 0 100.1n 1.8 120n 1.8)
+VB6 B6 0 DC 0
+VB7 B7 0 PWL(0 0 80n 0 80.1n 1.8 100n 1.8 100.1n 0 120n 0)
+
+VCin Cin0 0 PWL(0 0 40n 0 40.1n 1.8 120n 1.8)
+
+XSIMD A0 A1 A2 A3 A4 A5 A6 A7 B0 B1 B2 B3 B4 B5 B6 B7 Cin0 SIMD_MODE S0 S1 S2 S3 S4 S5 S6 S7 Cout vdd 0 CLA8_SIMD_PL
+XLS0 S0 S0_ld vdd 0 INV_LOAD_SCALED
+XLS1 S1 S1_ld vdd 0 INV_LOAD_SCALED
+XLS2 S2 S2_ld vdd 0 INV_LOAD_SCALED
+XLS3 S3 S3_ld vdd 0 INV_LOAD_SCALED
+XLS4 S4 S4_ld vdd 0 INV_LOAD_SCALED
+XLS5 S5 S5_ld vdd 0 INV_LOAD_SCALED
+XLS6 S6 S6_ld vdd 0 INV_LOAD_SCALED
+XLS7 S7 S7_ld vdd 0 INV_LOAD_SCALED
+XLC8 Cout Cout_ld vdd 0 INV_LOAD_SCALED
+
+.control
+tran 20p 120n
+let i = 1
+foreach t 18n 38n 58n 78n 98n 118n
+  echo "----- SIMD case $&i at $t -----"
+  meas tran s0_$&i FIND v(S0) AT=$t
+  meas tran s1_$&i FIND v(S1) AT=$t
+  meas tran s2_$&i FIND v(S2) AT=$t
+  meas tran s3_$&i FIND v(S3) AT=$t
+  meas tran s4_$&i FIND v(S4) AT=$t
+  meas tran s5_$&i FIND v(S5) AT=$t
+  meas tran s6_$&i FIND v(S6) AT=$t
+  meas tran s7_$&i FIND v(S7) AT=$t
+  meas tran c8_$&i FIND v(Cout) AT=$t
+  let i = i + 1
+end
+.endc
+.end

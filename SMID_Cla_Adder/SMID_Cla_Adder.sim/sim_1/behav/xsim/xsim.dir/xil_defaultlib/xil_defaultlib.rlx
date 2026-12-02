@@ -1,0 +1,8 @@
+0.6
+2019.2
+Nov  6 2019
+21:57:16
+C:/Users/smkon/SMID_Cla_Adder/SMID_Cla_Adder.sim/sim_1/behav/xsim/glbl.v,1573089660,verilog,,,,glbl,,,,,,,,
+C:/Users/smkon/SMID_Cla_Adder/SMID_Cla_Adder.srcs/sim_1/new/tb_simd_adder.v,1794654929,verilog,,,,tb_simd_adder,,,,,,,,
+C:/Users/smkon/SMID_Cla_Adder/SMID_Cla_Adder.srcs/sources_1/new/cla_4bit.v,1794483167,verilog,,C:/Users/smkon/SMID_Cla_Adder/SMID_Cla_Adder.srcs/sources_1/new/smid_adder_8bit.v,,cla_4bit,,,,,,,,
+C:/Users/smkon/SMID_Cla_Adder/SMID_Cla_Adder.srcs/sources_1/new/smid_adder_8bit.v,1794484581,verilog,,C:/Users/smkon/SMID_Cla_Adder/SMID_Cla_Adder.srcs/sim_1/new/tb_simd_adder.v,,simd_adder_8bit,,,,,,,,

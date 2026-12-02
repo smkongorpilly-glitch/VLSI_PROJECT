@@ -1,0 +1,39 @@
+magic
+tech scmos
+timestamp 1796146314
+<< metal1 >>
+rect 247 142 258 143
+rect 144 136 258 142
+rect 247 61 258 136
+rect 424 104 493 109
+rect 247 49 286 61
+rect 154 16 183 21
+rect 171 -47 183 16
+rect 484 -13 490 6
+rect 439 -17 490 -13
+rect 657 -17 730 -11
+rect 171 -56 540 -47
+rect 171 -81 183 -56
+<< m2contact >>
+rect 484 6 490 12
+<< metal2 >>
+rect 490 8 544 12
+rect 538 2 544 8
+rect 268 -13 300 -8
+use project_half_adder  project_half_adder_0
+timestamp 1796145270
+transform 1 0 28 0 1 96
+box -28 -96 140 88
+use project_half_adder  project_half_adder_1
+timestamp 1796145270
+transform 1 0 308 0 1 63
+box -28 -96 140 88
+use project_or  project_or_0
+timestamp 1796128141
+transform 1 0 612 0 1 -54
+box -103 -2 52 113
+<< labels >>
+rlabel metal1 684 -14 684 -14 1 carry_out
+rlabel metal1 476 107 476 107 1 sum_out
+rlabel metal2 282 -11 282 -11 1 c_in
+<< end >>

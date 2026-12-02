@@ -1,0 +1,96 @@
+magic
+tech scmos
+timestamp 1796177163
+<< error_s >>
+rect 9 40 10 42
+rect 7 35 8 37
+<< metal1 >>
+rect -130 81 -16 87
+rect -130 -394 -124 81
+rect 790 -11 1076 -5
+rect 800 -63 875 -58
+rect 800 -73 865 -68
+rect 800 -83 855 -78
+rect 800 -93 845 -88
+rect 800 -103 835 -98
+rect 800 -113 825 -108
+rect 800 -123 815 -118
+rect -105 -373 -100 -198
+rect -95 -363 -90 -188
+rect -85 -353 -80 -178
+rect -75 -343 -70 -168
+rect 800 -203 805 -128
+rect -65 -333 -60 -238
+rect -55 -323 -50 -228
+rect -45 -313 -40 -218
+rect -35 -308 -30 -208
+rect 810 -213 815 -123
+rect 820 -223 825 -113
+rect 830 -233 835 -103
+rect 840 -163 845 -93
+rect 850 -173 855 -83
+rect 860 -183 865 -73
+rect 870 -193 875 -63
+rect -45 -318 -30 -313
+rect -55 -328 -30 -323
+rect -65 -338 -30 -333
+rect -75 -348 -30 -343
+rect -85 -358 -30 -353
+rect -95 -368 -30 -363
+rect -105 -378 -30 -373
+rect -115 -388 -30 -383
+rect -130 -400 -16 -394
+rect 1070 -486 1076 -11
+rect 1050 -492 1076 -486
+<< m2contact >>
+rect -75 -168 -70 -163
+rect -85 -178 -80 -173
+rect -95 -188 -90 -183
+rect -105 -198 -100 -193
+rect -35 -208 -30 -203
+rect 800 -208 805 -203
+rect -45 -218 -40 -213
+rect -55 -228 -50 -223
+rect -65 -238 -60 -233
+rect 810 -218 815 -213
+rect 820 -228 825 -223
+rect 840 -168 845 -163
+rect 850 -178 855 -173
+rect 860 -188 865 -183
+rect 870 -198 875 -193
+rect 830 -238 835 -233
+<< metal2 >>
+rect -70 -168 840 -163
+rect -80 -178 850 -173
+rect -90 -188 860 -183
+rect -100 -198 870 -193
+rect -30 -208 800 -203
+rect -40 -218 810 -213
+rect -50 -228 820 -223
+rect -60 -238 830 -233
+use sum_carry_block  sum_carry_block_0
+timestamp 1796153558
+transform 1 0 0 0 1 -481
+box -30 -1153 1060 228
+use pg_block  pg_block_0
+timestamp 1796153557
+transform 1 0 0 0 1 0
+box -30 -133 800 168
+<< labels >>
+rlabel metal1 -127 84 -127 84 5 vdd
+rlabel metal1 1073 -8 1073 -8 2 gnd
+rlabel metal1 -28 95 -28 95 7 A0
+rlabel metal1 -28 105 -28 105 7 A1
+rlabel metal1 -28 115 -28 115 7 A2
+rlabel metal1 -28 125 -28 125 7 A3
+rlabel metal1 -28 135 -28 135 7 B0
+rlabel metal1 -28 145 -28 145 7 B1
+rlabel metal1 -28 155 -28 155 7 B2
+rlabel metal1 -28 165 -28 165 7 B3
+rlabel metal1 -113 -386 -113 -386 7 Cin
+rlabel metal1 1058 -1572 1058 -1572 3 S0
+rlabel metal1 1058 -1582 1058 -1582 3 S1
+rlabel metal1 1058 -1592 1058 -1592 3 S2
+rlabel metal1 1058 -1602 1058 -1602 3 S3
+rlabel metal1 1058 -1562 1058 -1562 3 Cout
+<< end >>

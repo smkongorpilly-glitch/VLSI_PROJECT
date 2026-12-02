@@ -1,0 +1,18 @@
+timestamp 1796117710
+version 8.3
+tech scmos
+style TSMC0.18um(tsmc18)from:t11b
+scale 1000 1 9
+resistclasses 6700 7500 929000 929000 1 7700 7700 80 80 80 70 70 40
+use inverter inverter_0 1 0 10 0 1 26
+use project_nand project_nand_0 1 0 -75 0 1 55
+node "m1_n82_0#" 2 271.665 -82 0 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 270 186 0 0 0 0 0 0 0 0 0 0
+node "m1_n47_38#" 1 260.036 -47 38 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 322 158 0 0 0 0 0 0 0 0 0 0
+node "m1_n46_83#" 2 344.579 -46 83 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 412 214 0 0 0 0 0 0 0 0 0 0
+cap "inverter_0/vdd" "inverter_0/w_n8_n5#" -3.006
+merge "project_nand_0/f" "inverter_0/in" -39.6456 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -24 -32 0 0 0 0 0 0 0 0 0 0
+merge "inverter_0/in" "m1_n47_38#"
+merge "project_nand_0/gnd" "inverter_0/gnd" -34.7442 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -18 -29 0 0 0 0 0 0 0 0 0 0
+merge "inverter_0/gnd" "m1_n82_0#"
+merge "project_nand_0/vdd" "inverter_0/vdd" -65.046 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -60 -46 0 0 0 0 0 0 0 0 0 0
+merge "inverter_0/vdd" "m1_n46_83#"

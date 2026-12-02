@@ -1,0 +1,40 @@
+magic
+tech scmos
+timestamp 1796147644
+<< error_s >>
+rect 138 28 153 29
+rect -51 9 -50 10
+<< metal1 >>
+rect -26 14 -21 40
+rect 104 28 153 32
+rect -72 9 -50 14
+rect -29 10 -21 14
+rect 129 26 138 28
+rect 129 18 170 26
+rect -72 -47 -67 9
+rect -72 -52 -10 -47
+rect -71 -53 -10 -52
+rect 129 -68 138 18
+rect 97 -73 138 -68
+<< m2contact >>
+rect -27 40 -21 46
+rect 6 40 12 46
+<< metal2 >>
+rect -21 40 6 46
+use inverter  inverter_0
+timestamp 1612113721
+transform 1 0 -47 0 1 20
+box -10 -25 20 18
+use project_or  project_or_0
+timestamp 1796128141
+transform 1 0 258 0 1 -35
+box -103 -2 52 113
+use project_and  project_and_1
+timestamp 1796117710
+transform 1 0 72 0 1 -89
+box -92 0 30 87
+use project_and  project_and_0
+timestamp 1796117710
+transform 1 0 80 0 1 12
+box -92 0 30 87
+<< end >>

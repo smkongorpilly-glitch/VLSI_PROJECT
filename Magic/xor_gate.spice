@@ -1,0 +1,28 @@
+* SPICE3 file created from xor_gate.ext - technology: scmos
+
+.option scale=0.09u
+
+M1000 gnd a_20_n46# a_62_n46# Gnd nfet w=10 l=2
++  ad=160 pd=92 as=80 ps=36
+M1001 a_62_0# a_0_n46# Y w_n6_n6# pfet w=20 l=2
++  ad=160 pd=56 as=200 ps=60
+M1002 vdd B a_62_0# w_n6_n6# pfet w=20 l=2
++  ad=320 pd=140 as=0 ps=0
+M1003 a_62_n46# a_0_n46# Y Gnd nfet w=10 l=2
++  ad=0 pd=0 as=100 ps=40
+M1004 Y a_20_n46# a_42_0# w_n6_n6# pfet w=20 l=2
++  ad=0 pd=0 as=120 ps=52
+M1005 a_20_n46# B vdd w_n6_n6# pfet w=8 l=2
++  ad=48 pd=28 as=0 ps=0
+M1006 a_42_0# A vdd w_n6_n6# pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1007 a_20_n46# B gnd Gnd nfet w=4 l=2
++  ad=24 pd=20 as=0 ps=0
+M1008 vdd A a_0_n46# w_n6_n6# pfet w=8 l=2
++  ad=0 pd=0 as=48 ps=28
+M1009 Y B a_42_n46# Gnd nfet w=10 l=2
++  ad=0 pd=0 as=60 ps=32
+M1010 a_42_n46# A gnd Gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1011 gnd A a_0_n46# Gnd nfet w=4 l=2
++  ad=0 pd=0 as=24 ps=20

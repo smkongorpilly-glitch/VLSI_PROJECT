@@ -1,0 +1,43 @@
+.title dff
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param width_N={10*LAMBDA}
+.param width_P={20*LAMBDA}
+.param L={2*LAMBDA}
+
+.include "TSMC_180nm.txt"
+.include "dff.sp"
+
+.global gnd vdd
+
+VDD vdd 0 {SUPPLY}
+
+VCLK CLK 0 PULSE(0 1.8 5n 100p 100p 20n 40n)
+
+VD D 0 PULSE(0 1.8 0 100p 100p 40n 80n)
+
+XDFF D CLK Q QB vdd 0 DFF
+
+CQ Q 0 10f
+CQB QB 0 10f
+
+.control
+
+tran 20p 160n
+
+plot v(CLK) v(D) v(Q) v(QB)
+
+plot v(Q)
+plot v(QB)
+
+let pwr = -v(vdd)*i(VDD)
+
+plot pwr
+
+meas tran PAVG AVG pwr FROM=1n TO=160n
+meas tran PMAX MAX pwr FROM=1n TO=160n
+meas tran ETOTAL INTEG pwr FROM=1n TO=160n
+
+.endc
+
+.end
